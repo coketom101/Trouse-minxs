@@ -147,11 +147,12 @@
       "resourceVersion": "2.0"
     }
   ],
+  "ForcedPrefabProjectReferences": [],
   "IncludedFiles": [],
   "isEcma": false,
   "LibraryEmitters": [],
   "MetaData": {
-    "IDEVersion": "2024.8.1.171"
+    "IDEVersion": "2024.14.4.268"
   },
   "name": "TrouserAndMinx",
   "resources": [
