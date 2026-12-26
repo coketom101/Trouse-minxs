@@ -48,6 +48,7 @@ Every picture is a sprite in the `Sprites` folder of the project. Open one in Ga
 ## What else is here
 
 - `web/index.html`: the same game code turned into a web page, so it can be played in a phone or computer browser
+- `tools/`: the scripts that made the pictures, sounds and web page, for grown-ups who are curious
 - `licences/`: the lettering is the Fredoka font, used under the SIL Open Font Licence
 
 The pictures, sounds and music were made for this project.
