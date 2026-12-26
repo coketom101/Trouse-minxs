@@ -21,5 +21,6 @@ dash_rest = 0;
 wall = 0;           // which side we are touching a wall: -1, 0 or 1
 sliding = false;
 steer_lock = 0;     // no steering for a moment after a wall jump or a bump
+port_rest = 0;      // so a portal does not send us straight back
 trail = [];         // fading copies left behind by a dash
 was_on_floor = true;

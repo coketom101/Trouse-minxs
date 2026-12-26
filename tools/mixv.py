@@ -1,5 +1,5 @@
 import json,wave,numpy as np,subprocess,glob
-S=['title','2_65_9999','5_0_840','7_13_9999','10_0_9999','8_65_9999','build'];R=44100
+S=['title','2_0_9999','6_0_9999','9_13_9999','14_0_9999','10_13_9999','build'];R=44100
 rd=lambda f:(lambda w:np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(np.float32)/32768)(wave.open(f))
 subprocess.run('ffmpeg -v error -y -i build/snd/musTheme.ogg -ac 1 -ar 44100 build/mm.wav',shell=True,check=True)
 J=[json.load(open(f'build/v_{s}.json')) for s in S];T=sum(j['len'] for j in J);n=int(T*R)+R;m=np.resize(rd('build/mm.wav'),n)*.35

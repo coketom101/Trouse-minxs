@@ -23,7 +23,7 @@ x=tone(170,760,.35,'sin',5);t=np.arange(len(x))/R;save('sndSpring',x*(1+.5*np.si
 save('sndFlag',seq([523,659,784,1047],.08,.35),.5); save('sndWin',seq([523,659,784,1047,784,1047,1319],.12,.5,d=6),.6)
 save('sndPlace',tone(420,560,.06,'tri',30),.4); save('sndErase',tone(360,220,.09,'tri',25),.4); save('sndClick',tone(700,820,.05,'tri',35),.4)
 save('sndMagic',seq([1175,1480,1760,2349],.035,.2,'sin',14),.4)
-n=noise(.22,9,1,.08);save('sndDash',mix(n,tone(260,980,.2,'sin',12,.35)),.5); save('sndCrumble',mix(noise(.3,10,1,.05),tone(150,60,.25,'sin',10,.5)),.5); save('sndStarUp',seq([784,1175,1568],.05,.35,'tri',8),.5)
+n=noise(.22,9,1,.08);save('sndDash',mix(n,tone(260,980,.2,'sin',12,.35)),.5); save('sndCrumble',mix(noise(.3,10,1,.05),tone(150,60,.25,'sin',10,.5)),.5); save('sndCannon',mix(tone(150,45,.3,'sin',10,.6),noise(.18,18,.8,.12)),.55); save('sndStarUp',seq([784,1175,1568],.05,.35,'tri',8),.5)
 # music: 16 bars, 120bpm, loops exactly
 bt=.5;N=int(64*bt*R);m=np.zeros(N+R*2)
 def put(f,b,l,kind,v,d):

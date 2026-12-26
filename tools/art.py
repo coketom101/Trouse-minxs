@@ -146,6 +146,24 @@ def crumble(k):
     cr='M20 2L26 16L17 27L30 38L25 50L33 62M26 16L41 21L48 12L62 17M30 38L46 41L52 54M17 27L3 31M46 41L61 37'
     return s+clip(rr(1,1,62,62,13),f'<path d="{cr}" stroke="#fff0cf" stroke-width="2" fill="none" transform="translate(1.500 1.500)" opacity=".6" stroke-linejoin="round"/><path d="{cr}" stroke="#5a2c22" stroke-width="{4.5 if k else 2.6}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>')
 sp('sCrumble',64,64,0,0,(0,0,63,63),[crumble(0),crumble(1)])
+def surprise(e):
+    s=vol(rr(1,1,62,62,15),['#ffe27a','#ffb21f','#e8780f'] if not e else ['#b9a9d6','#8b7bb0','#66588c'],'#8a2f0a' if not e else '#2c2350',k=6,lo=.55,hi=.8)
+    s+=''.join(f'<circle cx="{x}" cy="{y}" r="3.200" fill="{"#8a2f0a" if not e else "#3d3266"}" opacity=".7"/><circle cx="{x-.8}" cy="{y-.8}" r="1.200" fill="#fff" opacity=".9"/>' for x in (11,53) for y in (11,53))
+    if e: return s+'<path d="M22 32H42" stroke="#3d3266" stroke-width="6" stroke-linecap="round" opacity=".6"/>'
+    q='M22.500 24Q23 14 32.500 14Q42 14.500 42 23Q42 28.500 36 31.500Q32 33.500 32 38'
+    return s+f'<path d="{q}" stroke="#8a2f0a" stroke-width="10" fill="none" stroke-linecap="round" opacity=".55" transform="translate(0 2)"/><path d="{q}" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="32" cy="50" r="5.500" fill="#8a2f0a" opacity=".55"/><circle cx="32" cy="48.500" r="4.800" fill="#fff"/>'
+sp('sSurprise',64,64,0,0,(0,0,63,63),[surprise(0),surprise(1)])
+kp='M28 7A11 11 0 1 1 27.900 7ZM28 13A5 5 0 1 0 28.100 13Z'
+sp('sKey',56,56,28,28,(8,8,47,47),[halo(28,28,'#ffe27a')+'<g transform="rotate(35 28 28)">'+vol(rr(25,26,6.500,24,2.500),['#ffe98a','#ff9d2e'],'#93360a',k=2)+vol(rr(29,38,10,5,2),['#ffe98a','#ff9d2e'],'#93360a',k=1.500)+vol(rr(29,45,8,5,2),['#ffe98a','#ff9d2e'],'#93360a',k=1.500)+f'<path d="{el(28,18,11.500)}" fill="none" stroke="#93360a" stroke-width="8"/><path d="{el(28,18,11.500)}" fill="none" stroke="#ffc22e" stroke-width="6"/><path d="M19 13Q23 7.500 30 8" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round"/></g>'])
+sp('sDoor',64,64,0,0,(0,0,63,63),['<rect width="64" height="64" fill="#5a2c22"/>'+vol(rr(3,0,58,64,3),['#d08a55','#9a5a38'],'#4a1d1a',k=5,lo=.6,hi=.5,extra='<path d="M22 0V64M42 0V64" stroke="#5a2c22" stroke-width="2.400" opacity=".7"/>')+vol(rr(0,6,64,9,2),['#aeb9dd','#6675a8'],'#22306e',k=2)+vol(rr(0,49,64,9,2),['#aeb9dd','#6675a8'],'#22306e',k=2)+''.join(f'<circle cx="{x}" cy="{y}" r="2" fill="#22306e"/>' for x in (8,56) for y in (10.5,53.5))+vol(el(32,32,11),['#ffd968','#f59a23'],'#9a4a0a',k=2.500)+'<circle cx="32" cy="29.500" r="3.400" fill="#5a2408"/><path d="M32 30V38" stroke="#5a2408" stroke-width="3.600" stroke-linecap="round"/>'])
+def portal(k):
+    arm=lambda a,r0,r1,w,c,o:f'<path d="M'+'L'.join(f'{48+(r0+(r1-r0)*t/24)*math.cos(a+t*.13):.1f} {48+(r0+(r1-r0)*t/24)*math.sin(a+t*.13):.1f}' for t in range(25))+f'" stroke="{c}" stroke-width="{w}" fill="none" stroke-linecap="round" opacity="{o}"/>'
+    if k: return ''.join(arm(i*2.094,4,24,4.5,'#ffffff',.85) for i in range(3))
+    d,f=rg('#2a0f6e',1,'#7d3fe0',.95); d2,f2=rg('#8fe3ff',.8,'#8fe3ff',0)
+    return d2+f'<circle cx="48" cy="48" r="47" fill="{f2}"/>'+d+f'<circle cx="48" cy="48" r="33" fill="{f}"/>'+''.join(arm(i*1.571,8,31,7,['#c79bff','#8fe3ff'][i%2],.8) for i in range(4))+'<circle cx="48" cy="48" r="34" fill="none" stroke="#4a1fa0" stroke-width="8"/><circle cx="48" cy="48" r="34" fill="none" stroke="#b07bff" stroke-width="5"/><circle cx="48" cy="48" r="34" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="26 28" opacity=".8"/>'
+sp('sPortal',96,96,48,48,(24,24,71,85),[portal(0),portal(1)])
+sp('sCannon',72,64,36,32,(4,0,67,63),['<g>'+vol('M4 24Q4 14 14 14H46Q64 14 64 31Q64 48 46 48H14Q4 48 4 38Z',['#8794c8','#4b588f','#2c3468'],'#141a40',k=6,lo=.6,hi=.7)+vol(rr(1,10,12,42,5),['#a9b6e6','#5f6ca6'],'#1b2250',k=3)+'<ellipse cx="6" cy="31" rx="3.500" ry="13" fill="#0d1130"/>'+vol(el(46,48,14.5),['#d08a55','#8a4a30'],'#3a1512',k=4)+vol(el(46,48,6),['#ffd968','#f59a23'],'#9a4a0a',k=2)+f'<path d="{softstar(42,8)}" fill="#ffc22e" transform="translate(-6 -13)"/></g>'])
+sp('sBall',44,44,22,22,(5,5,38,38),[vol(el(22,22,18),['#6f7bb5','#353d73','#1d2350'],'#0b0f2c',k=5,lo=.6,hi=.7)+eye(15,20,4.200,5.200,'#ff5a3c',-.6)+eye(28,20,4.200,5.200,'#ff5a3c',-.6)+'<path d="M9 13L19 16M34 13L25 16" stroke="#0b0f2c" stroke-width="2.800" stroke-linecap="round"/><path d="M16 30Q21.500 27 27 30" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round"/>'])
 sp('sClock',56,56,28,28,(0,0,55,55),[vol(el(28,30,18),['#fff','#cfe0ff'],'#4a5a9c',k=3.5,edge='#4b5fb0',ew=4)+vol(rr(24,5,8,8,2),['#8fa4e8','#4b5fb0'],'#22306e',k=1.5)+'<path d="M28 20V30L35 34" stroke="#f0365f" stroke-width="3.600" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'])
 # ================= FLAGS
 def flag(cs,dark,k,sym,limp=False):

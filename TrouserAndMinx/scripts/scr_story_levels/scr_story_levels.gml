@@ -19,7 +19,7 @@ function tm_story_setup() {
         ".bPg.MgMab....GG.....g.M.b.a...GGGGGG.......g*b.CfffE..X.g",
         "GGGGGGGGGG..........GGGGGGGG...GGGGGG......GGGGGGGGGGGGGGG",
         "GGGGGGGGGG..........GGGGGGGG...GGGGGG......GGGGGGGGGGGGGGG"
-    ], "move"));
+    ], "move", "11000"));
 
     array_push(global.story, tm_level_from_rows("Star Power", 0, 0, [
         "..................................................................",
@@ -36,7 +36,24 @@ function tm_story_setup() {
         ".bP*g.Eb....GGG...GG...GGG....CggSSg...GG.E.*.E.b.GGG..GGGGGGGGGGG",
         "GGGGGGGGG....................GGGGGGGG..GGGGGGGGGGGGGG..GGGGGGGGGGG",
         "GGGGGGGGG....................GGGGGGGG..GGGGGGGGGGGGGG..GGGGGGGGGGG"
-    ], "throw"));
+    ], "throw", "11000"));
+
+    array_push(global.story, tm_level_from_rows("Bridge Builder", 0, 0, [
+        "..............................................................",
+        "..............................................................",
+        "..............................................................",
+        "..............................................................",
+        "..............................................................",
+        "..............................................................",
+        ".............................................M................",
+        "..............................M...............................",
+        "..............M......................gE.......................",
+        "....................................GGGG............gC.r.b..X.",
+        ".....................gC.b...........GGGG...........GGGGGGGGGGG",
+        ".bPg.a..............GGGGG...........GGGG...........GGGGGGGGGGG",
+        "GGGGGGGG............GGGGG...........GGGG...........GGGGGGGGGGG",
+        "GGGGGGGG............GGGGG...........GGGG...........GGGGGGGGGGG"
+    ], "build", "42000"));
 
     array_push(global.story, tm_level_from_rows("Dash Away", 0, 0, [
         "................................................................",
@@ -53,7 +70,7 @@ function tm_story_setup() {
         ".bPg..a..........gC.b..GGG.........GGGGG.C..Eg..........GGGGGGGG",
         "GGGGGGGGG.......GGGGGGGGGG.........GGGGGGGGGGGGGGG......GGGGGGGG",
         "GGGGGGGGG.......GGGGGGGGGG.........GGGGGGGGGGGGGGG......GGGGGGGG"
-    ], "dash"));
+    ], "dash", "11000"));
 
     array_push(global.story, tm_level_from_rows("Minx Helps", 1, 0, [
         "........................................................",
@@ -70,7 +87,7 @@ function tm_story_setup() {
         ".bP..ag..........GGG.............M...B...........GGGGGGG",
         "GGGGGGG..........................GGG.............GGGGGGG",
         "GGGGGGG..........................GGG.............GGGGGGG"
-    ], "minx"));
+    ], "minx", "11000"));
 
     array_push(global.story, tm_level_from_rows("Spring Fling", 0, 0, [
         "..............................................................",
@@ -87,7 +104,24 @@ function tm_story_setup() {
         ".bPg.a.T...........gCE.T..GGGGSSSS.T..GGG...C.KgT.......GGGGGG",
         "GGGGGGGGGG........GGGGGGG.GGGGGGGGGGGGGGG..GGGGGGGG.....GGGGGG",
         "GGGGGGGGGG........GGGGGGG.GGGGGGGGGGGGGGG..GGGGGGGG.....GGGGGG"
-    ]));
+    ], "", "11000"));
+
+    array_push(global.story, tm_level_from_rows("High Hopes", 1, 0, [
+        "............................................................",
+        "............................................................",
+        "............................................................",
+        "...............................gMC..........................",
+        "...............gM.b...........GGGGG.........................",
+        "..............GGGGGG..........GGGGG..........M..............",
+        "..............GGGGGG.........SGGGGG.........................",
+        ".............SGGGGGG.........SGGGGG..E..K...................",
+        ".............SGGGGGG.........SGGGGGGGGGGGGG......gC.rb...X..",
+        ".............SGGGGGG.........SGGGGGGGGGGGGG.....GGGGGGGGGGGG",
+        ".............SGGGGGG.........SGGGGGGGGGGGGG.....GGGGGGGGGGGG",
+        ".bPg.*a.E....SGGGGGG.gC.*g...SGGGGGGGGGGGGG.....GGGGGGGGGGGG",
+        "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.....GGGGGGGGGGGG",
+        "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG.....GGGGGGGGGGGG"
+    ], "high", "30200"));
 
     array_push(global.story, tm_level_from_rows("Moving On", 1, 0, [
         "........................................................................",
@@ -104,7 +138,7 @@ function tm_story_setup() {
         ".bPg.a.......W.....GGGGGRRRRRGGGG........................GGG..........GG",
         "GGGGGGGG...........GGGGG.....GGGG........................GGG..........GG",
         "GGGGGGGG...........GGGGG.....GGGG........................GGG..........GG"
-    ], "ride"));
+    ], "ride", "11000"));
 
     array_push(global.story, tm_level_from_rows("The Tunnel", 3, 0, [
         "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
@@ -121,7 +155,24 @@ function tm_story_setup() {
         ".rPg.a..B....EgrE...B.g.GG...C.rE..a.B....GGGGSSSGGG..g.r.X.",
         "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
         "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
-    ]));
+    ], "", "11000"));
+
+    array_push(global.story, tm_level_from_rows("Key Quest", 2, 0, [
+        "....................GG..........GG.................GG...........",
+        "....................GG..........GG.................GG...........",
+        "....................GG..........GG.................GG...........",
+        "....................GG..........GG.................GG...........",
+        "....................GG..........GG.................GG...........",
+        "....................GG..........GG..O..N...........GG...........",
+        "....................GG..........GGGGGGGG...........GG...........",
+        "..............gN....GG..........GG.................GG...........",
+        ".......Q..Q..HHHH...GG....M...Q.GG.........M...Q...GG...........",
+        "....................GG..........GG........HHHH.....GG...........",
+        "....................D...........GG.................D............",
+        ".bPg........E.....a.D..C.g...O..GG...E......K....a.D..C.b.gM..X.",
+        "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+    ], "keys", "11000"));
 
     array_push(global.story, tm_level_from_rows("Up the Wall", 3, 0, [
         "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
@@ -138,7 +189,7 @@ function tm_story_setup() {
         ".rPg.a........GGGGGGGSS........GGGSSSSSSSGGGSSGGGGGGGGGG",
         "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
         "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
-    ], "wall"));
+    ], "wall", "11000"));
 
     array_push(global.story, tm_level_from_rows("Purple Magic", 3, 8, [
         "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
@@ -155,7 +206,7 @@ function tm_story_setup() {
         "GSSSSSSSSSSSSSGGGSSSSSSSSSSSSSSSSGGSSSSSSSSSSSGGSSSGGGGGGG",
         "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
         "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
-    ], "magic"));
+    ], "magic", "11000"));
 
     array_push(global.story, tm_level_from_rows("Prickle Night", 2, 0, [
         "....................................................................",
@@ -172,7 +223,7 @@ function tm_story_setup() {
         ".bPg.*a.E.g.GGG.K..E..Kg.GGG...............E.K.SSgT...GGG.C.K.E..X..",
         "GGGGGGGGGGGGGGGGGGGGGGGGGGGG..............GGGGGGGGGGGGGGGGGGGGGGGGGG",
         "GGGGGGGGGGGGGGGGGGGGGGGGGGGG..............GGGGGGGGGGGGGGGGGGGGGGGGGG"
-    ]));
+    ], "", "11000"));
 
     array_push(global.story, tm_level_from_rows("Busy Bees", 0, 0, [
         "..............................................................................",
@@ -189,7 +240,24 @@ function tm_story_setup() {
         ".bPg.a.g.......GGGGGRRRRGGGG......GGGGG.........GGG.g.C.E..GG.......GGGGGGGGGG",
         "GGGGGGGGG......GGGGG....GGGG......GGGGG.........GGGGGGGGGGGGG.......GGGGGGGGGG",
         "GGGGGGGGG......GGGGG....GGGG......GGGGG.........GGGGGGGGGGGGG.......GGGGGGGGGG"
-    ], "bees"));
+    ], "bees", "11000"));
+
+    array_push(global.story, tm_level_from_rows("Cannon Canyon", 3, 0, [
+        "............................................................................",
+        "............................................................................",
+        "............................................................................",
+        "............................................................................",
+        "............................................................................",
+        "............................................................................",
+        "............................................................................",
+        ".................................................M..........................",
+        ".........M..............................Z.......GGG..........Z.....M........",
+        "..................Z...................GGG.......GGG........GGG..............",
+        "................GGG............gM.....GGG.......GGG........GGG..............",
+        ".rPg.a..........GGG..gC.......GGGG....GGG..C.E..GGG..gL....GGG..Cg.K.rgffX..",
+        "GGGGGGGGGGGGGGGGGGGGGGGGG.....GGGG....GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG",
+        "GGGGGGGGGGGGGGGGGGGGGGGGG.....GGGG....GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
+    ], "cannon", "32100"));
 
     array_push(global.story, tm_level_from_rows("The Big Adventure", 1, 6, [
         "................................................................................................",
@@ -206,5 +274,5 @@ function tm_story_setup() {
         ".bPg.a.E...........GGG.KgrC.K.T.GGG.............SSSSSSGGSSSSSSGGGGGG.E.K.E.T.GGG..GGGGGGGGGGGGGG",
         "GGGGGGGGG..........GGGGGGGGGGGGGGGG.............GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG..GGGGGGGGGGGGGG",
         "GGGGGGGGG..........GGGGGGGGGGGGGGGG.............GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG..GGGGGGGGGGGGGG"
-    ]));
+    ], "", "11000"));
 }

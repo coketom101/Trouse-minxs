@@ -164,6 +164,12 @@
     },
     {
       "id": {
+        "name": "sBall",
+        "path": "sprites/sBall/sBall.yy"
+      }
+    },
+    {
+      "id": {
         "name": "sBee",
         "path": "sprites/sBee/sBee.yy"
       }
@@ -188,6 +194,12 @@
     },
     {
       "id": {
+        "name": "sCannon",
+        "path": "sprites/sCannon/sCannon.yy"
+      }
+    },
+    {
+      "id": {
         "name": "sClock",
         "path": "sprites/sClock/sClock.yy"
       }
@@ -196,6 +208,12 @@
       "id": {
         "name": "sCrumble",
         "path": "sprites/sCrumble/sCrumble.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sDoor",
+        "path": "sprites/sDoor/sDoor.yy"
       }
     },
     {
@@ -278,6 +296,12 @@
     },
     {
       "id": {
+        "name": "sKey",
+        "path": "sprites/sKey/sKey.yy"
+      }
+    },
+    {
+      "id": {
         "name": "sLock",
         "path": "sprites/sLock/sLock.yy"
       }
@@ -328,6 +352,12 @@
       "id": {
         "name": "sPill",
         "path": "sprites/sPill/sPill.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sPortal",
+        "path": "sprites/sPortal/sPortal.yy"
       }
     },
     {
@@ -416,6 +446,12 @@
     },
     {
       "id": {
+        "name": "sSurprise",
+        "path": "sprites/sSurprise/sSurprise.yy"
+      }
+    },
+    {
+      "id": {
         "name": "sThin",
         "path": "sprites/sThin/sThin.yy"
       }
@@ -460,6 +496,12 @@
       "id": {
         "name": "musTheme",
         "path": "sounds/musTheme/musTheme.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndCannon",
+        "path": "sounds/sndCannon/sndCannon.yy"
       }
     },
     {
@@ -580,6 +622,12 @@
       "id": {
         "name": "scr_level",
         "path": "scripts/scr_level/scr_level.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_build",
+        "path": "scripts/scr_build/scr_build.yy"
       }
     },
     {
@@ -766,6 +814,42 @@
       "id": {
         "name": "oCrumble",
         "path": "objects/oCrumble/oCrumble.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oSurprise",
+        "path": "objects/oSurprise/oSurprise.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oDoor",
+        "path": "objects/oDoor/oDoor.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oPortal",
+        "path": "objects/oPortal/oPortal.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oCannon",
+        "path": "objects/oCannon/oCannon.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oBall",
+        "path": "objects/oBall/oBall.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oKey",
+        "path": "objects/oKey/oKey.yy"
       }
     },
     {

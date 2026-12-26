@@ -5,7 +5,7 @@ function tm_level_blank(_name) {
     var _lv = {
         title : _name, theme : 0, magic : 0, stars : 10,
         run_speed : 6, jump_power : 18, pull_down : 0.8,
-        beaten : false, tip : "", cols : 60, rows : LEVEL_ROWS, grid : []
+        beaten : false, tip : "", kit : [3, 2, 1, 1, 1], cols : 60, rows : LEVEL_ROWS, grid : []
     };
     for (var _r = 0; _r < LEVEL_ROWS; _r++) {
         var _line = array_create(60, ".");
@@ -20,11 +20,12 @@ function tm_level_blank(_name) {
 }
 
 /// Build a level from rows of text, like the ones in scr_story_levels.
-function tm_level_from_rows(_name, _theme, _magic, _rows, _tip = "") {
+function tm_level_from_rows(_name, _theme, _magic, _rows, _tip = "", _kit = "") {
     var _lv = tm_level_blank(_name);
     _lv.theme = _theme;
     _lv.magic = _magic;
     _lv.tip = _tip;
+    _lv.kit = tm_kit_from_text(_kit);
     _lv.cols = string_length(_rows[0]);
     _lv.rows = array_length(_rows);
     _lv.grid = [];
@@ -98,6 +99,11 @@ function tm_letter_sprite(_ch) {
         case "W": return sMover;
         case "V": return sMover;
         case "R": return sCrumble;
+        case "Q": return sSurprise;
+        case "N": return sKey;
+        case "D": return sDoor;
+        case "O": return sPortal;
+        case "Z": return sCannon;
         case "C": return sFlagBlue;
         case "P": return sTrouserIdle;
         case "X": return sFlagExit;
@@ -108,6 +114,40 @@ function tm_letter_sprite(_ch) {
         case "a": return sArrow;
     }
     return -1;
+}
+
+/// What to call each piece in the builder.
+function tm_letter_name(_ch) {
+    switch (_ch) {
+        case "G": return "Ground";
+        case "H": return "Thin platform: jump up through it";
+        case "B": return "Blue block: Minx can drag it";
+        case "R": return "Cracked block: falls when stood on";
+        case "S": return "Spikes: ouch!";
+        case "T": return "Spring: boing!";
+        case "W": return "Moving platform: side to side";
+        case "V": return "Moving platform: up and down";
+        case "O": return "Portal: go in one, come out of the next";
+        case "Z": return "Cannon: fires at Trouser";
+        case "*": return "Star: gives 3 stars to throw";
+        case "L": return "Heart: one extra try";
+        case "M": return "Gem: collect them all";
+        case "Q": return "Surprise box: bump it from below";
+        case "N": return "Key: opens one door";
+        case "D": return "Door: needs a key";
+        case "E": return "Slime: jump on it or throw a star";
+        case "K": return "Prickle: only stars can stop it";
+        case "Y": return "Bee: bounce on it or dash through";
+        case "C": return "Checkpoint: come back here if hurt";
+        case "P": return "Start: where Trouser begins";
+        case "X": return "Exit: reach this to win";
+        case "b": return "Bush";
+        case "g": return "Grass";
+        case "r": return "Rock";
+        case "f": return "Fence";
+        case "a": return "Arrow sign";
+    }
+    return "Rubber: rub things out";
 }
 
 /// Draw one square of a level at a spot on the screen.
@@ -129,9 +169,8 @@ function tm_pad_x(_spr) { return (tm_wide(_spr) - CELL) / 2; }
 function tm_pad_y(_spr) { return tm_tall(_spr) - CELL; }
 
 /// Turn a letter into a real object in the play room.
-function tm_spawn(_lv, _c, _r) {
-    var _ch = _lv.grid[_r][_c];
-    if (_ch == ".") return;
+function tm_spawn(_lv, _c, _r, _ch) {
+    if (_ch == ".") return noone;
     var _x = _c * CELL;
     var _y = _r * CELL;
     var _mid = _x + CELL / 2;
@@ -165,6 +204,14 @@ function tm_spawn(_lv, _c, _r) {
             _i.upright = true;
             _i.image_index = 1;
             break;
+        case "Q": _i = tm_make(_x, _y, 150, oSurprise); break;
+        case "N": _i = tm_make(_mid, _y + CELL / 2, 100, oKey); break;
+        case "D": _i = tm_make(_x, _y, 160, oDoor); break;
+        case "Z": _i = tm_make(_mid, _y + CELL / 2, 145, oCannon); break;
+        case "O":
+            _i = tm_make(_mid, _floor - 40, 125, oPortal);
+            _i.num = instance_number(oPortal) - 1;
+            break;
         case "C": _i = tm_make(_mid, _floor, 120, oCheckpoint); break;
         case "X": _i = tm_make(_mid, _floor, 120, oExit); break;
         case "P": _i = tm_make(_mid, _floor, 0, oTrouser); break;
@@ -175,6 +222,7 @@ function tm_spawn(_lv, _c, _r) {
     }
     // the land takes on the colour of the sky, but heroes, enemies and treasure stay bright
     if (_i != noone && _i.depth >= 200) _i.image_blend = global.theme_tint[_lv.theme];
+    return _i;
 }
 
 // ------------------------------------------------------------
@@ -202,7 +250,7 @@ function tm_level_to_text(_lv) {
     _out += (_run > 1 ? string(_run) : "") + _last;
     return "TM1|" + _lv.title + "|" + string(_lv.theme) + "|" + string(_lv.magic) + "|" + string(_lv.stars)
         + "|" + string(_lv.run_speed) + "|" + string(_lv.jump_power) + "|" + string(round(_lv.pull_down * 10))
-        + "|" + (_lv.beaten ? "1" : "0") + "|" + string(_lv.cols) + "|" + _out;
+        + "|" + (_lv.beaten ? "1" : "0") + "|" + string(_lv.cols) + "|" + _out + "|" + tm_kit_to_text(_lv.kit);
 }
 
 /// A whole number from some text, kept between two limits. Anything odd becomes the fallback.
@@ -217,7 +265,8 @@ function tm_level_from_text(_text) {
     _text = string_trim(_text);
     if (string_copy(_text, 1, 4) != "TM1|") return undefined;
     var _parts = string_split(_text, "|");
-    if (array_length(_parts) != 11) return undefined;
+    var _bits = array_length(_parts);
+    if (_bits != 11 && _bits != 12) return undefined;
 
     var _lv = tm_level_blank(tm_clean_name(_parts[1]));
     _lv.theme      = tm_number(_parts[2], 0, 3, 0);
@@ -226,6 +275,7 @@ function tm_level_from_text(_text) {
     _lv.run_speed  = tm_number(_parts[5], 3, 12, 6);
     _lv.jump_power = tm_number(_parts[6], 10, 26, 18);
     _lv.pull_down  = tm_number(_parts[7], 3, 15, 8) / 10;
+    _lv.kit        = tm_kit_from_text(_bits == 12 ? _parts[11] : "");
     _lv.beaten     = _parts[8] == "1";
     _lv.cols       = tm_number(_parts[9], MIN_COLS, MAX_COLS, 60);
     _lv.grid = [];

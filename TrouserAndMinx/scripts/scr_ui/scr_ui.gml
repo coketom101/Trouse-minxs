@@ -176,6 +176,10 @@ function tm_tip(_name) {
         case "wall":  return "Push against a wall and jump to climb it!";
         case "ride":  return "Hop on and enjoy the ride. Cracked blocks fall!";
         case "magic": return _touch ? "Draw your own blocks with a finger" : "Hold the mouse button to draw blocks";
+        case "build": return _touch ? "Tap Build to place your own pieces!" : "Click Build, or press B, to place your own pieces!";
+        case "high":  return "Too high? Build something bouncy!";
+        case "keys":  return "Find the key. Bump the surprise boxes!";
+        case "cannon": return "Watch the cannons! A block makes a good shield.";
         case "bees":  return "Jump on bees to bounce, or dash right through!";
     }
     return "";

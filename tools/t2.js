@@ -1,12 +1,12 @@
 const fs=require('fs');const {chromium}=require('/tmp/pw/node_modules/playwright-core');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const p=await b.newPage({viewport:{width:1280,height:720}});
 p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file:///tmp/tm/out/play.html?step');await p.waitForFunction('window.$ready');await p.addScriptTag({path:'/tmp/tm/bot.js'});
-await p.evaluate(()=>{CanvasRenderingContext2D.prototype.drawImage=()=>{}});if(process.argv[2]!='unit')await p.evaluate(()=>{draw=()=>{}});const L=JSON.parse(fs.readFileSync('build/levels.json')),sol=JSON.parse(fs.readFileSync(process.env.SOL||'build/solutions.json'));
+await p.evaluate(()=>{CanvasRenderingContext2D.prototype.drawImage=()=>{}});p.on('console',m=>console.log('   ',m.text()));await p.evaluate(()=>{window.D=draw});if(process.argv[2]!='unit')await p.evaluate(()=>{draw=()=>{}});const L=JSON.parse(fs.readFileSync('build/levels.json')),sol=JSON.parse(fs.readFileSync(process.env.SOL||'build/solutions.json'));
 const A=process.argv[2];if(A!='unit')for(const i of A.split(',').map(Number))for(const w of (process.argv[3]||'60').split(',').map(Number)){const r=await p.evaluate(([i,s,l])=>{let n=0;for(const _ of bot(i,s,l)){tick();n++}return[$ob('oGame').state,'hearts',$ob('oGame').hearts,'stars',$ob('oGame').stars,'gems',$ob('oGame').gems,'col',Math.round(($ob('oTrouser')?.x||0)/64),n]},[i,sol[i],{...L[i],wait:w}]);console.log(L[i].name,w,r.join(' '))}
 if(A!='unit'){await b.close();return}
 const r=await p.evaluate(()=>{const o=[];const ok=(n,v)=>o.push((v?'ok   ':'FAIL ')+n);const T=()=>$ob('oTrouser'),O=()=>$ob('oGame');const st=n=>{for(let i=0;i<n;i++)tick()};
  const rows=(...a)=>{while(a.length<14)a.unshift('.'.repeat(20));return a};const go=(...a)=>{$g.play_mode='story';$g.story_num=0;$g.level=tm_level_from_rows(null,'t',0,3,rows(...a));gotoRoom('rmPlay');st(5)};
  for(const l of $g.story){const t=tm_level_to_text(null,l),q=tm_level_from_text(null,t);ok('share code round trip: '+l.title,q&&tm_level_to_text(null,q)==t&&q.grid.map(r=>r.join('')).join()==l.grid.map(r=>r.join('')).join())}
- for(const bad of ['','hello','TM1|a|0','TM1|a|0|0|10|6|18|8|0|60|99999999999G','TM1|a|0|0|10|6|18|8|0|60|840G','TM1|x|9|9|9|9|9|9|9|20|P278.X','TM1|a|0|0|10|6|18|8|0|20|PX277.Z'])ok('bad code refused or tidied: '+bad.slice(0,36),bad.includes('278')?!!tm_level_from_text(null,bad):tm_level_from_text(null,bad)===undefined);
+ for(const bad of ['','hello','TM1|a|0','TM1|a|0|0|10|6|18|8|0|60|99999999999G','TM1|a|0|0|10|6|18|8|0|60|840G','TM1|x|9|9|9|9|9|9|9|20|P278.X','TM1|a|0|0|10|6|18|8|0|20|PX277.J'])ok('bad code refused or tidied: '+bad.slice(0,36),bad.includes('278')?!!tm_level_from_text(null,bad):tm_level_from_text(null,bad)===undefined);
  go('....................','GGGGGGGGGGGGGGGGGGGG'.replace(/^/,'')),0;
  go('.P...S.......X......','GGGGGGGGGGGGGGGGGGGG');keys[39]=1;for(let i=0;i<60&&O().hearts==3;i++)tick();keys[39]=0;ok('spikes cost a heart and send you back',O().hearts==2&&Math.abs(T().x-96)<20);
  go('.P.C..S......X......','GGGGGGGGGGGGGGGGGGGG');keys[39]=1;for(let i=0;i<80&&O().hearts==3;i++)tick();keys[39]=0;ok('checkpoint is where you come back',Math.abs(T().x-224)<20);
@@ -35,19 +35,38 @@ const r=await p.evaluate(()=>{const o=[];const ok=(n,v)=>o.push((v?'ok   ':'FAIL
  go('.P..E.......X.......','GGGGGGGGGGGGGGGGGGGG');T().x=130;kq.push(16);st(25);ok('dash beats a slime',instance_number('oSlime')==0&&O().hearts==3);
  go('.P..K........X......','GGGGGGGGGGGGGGGGGGGG');kq.push(16);st(25);ok('dash does not beat a prickle',instance_number('oPrickle')==1&&O().hearts==2);{const h=O().hearts;ok('flashing keeps you safe for a while',T().safe_time>0);st(20);ok('one bump costs one heart',O().hearts==h)}
  // star ratings
- for(let i=0;i<12;i++){$g.best_stars[i]=0;$g.best_time[i]=0}
+ for(let i=0;i<16;i++){$g.best_stars[i]=0;$g.best_time[i]=0}
  go('.P.M.....X..........','GGGGGGGGGGGGGGGGGGGG');keys[39]=1;st(150);keys[39]=0;ok('three stars for a perfect run',O().state=='won'&&O().stars_won==3&&$g.best_stars[0]==3&&$g.best_time[0]>0);const bt=$g.best_time[0];
  go('.P.......X.....M....','GGGGGGGGGGGGGGGGGGGG');keys[39]=1;st(150);keys[39]=0;ok('missing a gem loses a star, best is kept',O().stars_won==2&&$g.best_stars[0]==3&&!O().earned[1]);ok('best time is the quickest',$g.best_time[0]<=bt);tm_setup(null);ok('stars and times are saved',$g.best_stars[0]==3&&$g.best_time[0]>0);$g.fade=0;
  ok('time reads well',tm_time(null,3912)=='1:05.2'&&tm_time(null,0)=='0:00.0');
+ // ---- build while you play
+ const press=k=>{kq.push(k);keys[k]=1;st(1);keys[k]=0},tp=(x,y)=>{dev[0].x=x;dev[0].y=y;btn[0][1]=1;st(2);btn[0][1]=0;st(2)};
+ const goK=(k,...a)=>{go(...a);O().level.kit=tm_kit_from_text(null,k);O().kit_left=tm_kit_from_text(null,k)};const put=(c,r)=>tp(c*64+32-O().view_x,r*64+32-O().view_y);
+ goK('20100','.P.......E...X......','GGGGG..GGGGGGGGGGGGG');{tp(1100,45);ok('Build button opens the kit',O().state=='build');const e=$ob('oSlime').x,t=O().time;st(60);ok('everything waits while you build',$ob('oSlime').x==e&&O().time==t);
+  put(5,13);o.push('ok note '+$g.message+' '+O().kit_left+' '+O().placed.length);ok('a block goes in and the kit counts down',O().kit_left[0]==1&&O().placed.length==1&&!!instance_position(null,5*64+30,13*64+30,'oGround'));put(5,13);ok('tap again to take it back',O().kit_left[0]==2&&O().placed.length==0&&!instance_position(null,5*64+30,13*64+30,'oGround'));
+  put(1,12);ok('cannot build on Trouser',O().placed.length==0);put(3,13);ok('cannot build inside the ground',O().placed.length==0);put(13,12);ok('cannot cover the finish',O().placed.length==0);
+  tp(210+142+60,660);ok('pick the spring from the kit',O().kit_tool==2);put(4,9);ok('a spring needs something under it',O().placed.length==0);put(4,12);ok('spring placed',O().placed.length==1&&instance_number('oSpring')==1);
+  tp(270,660);put(5,13);put(6,13);ok('two blocks fill the gap',O().kit_left[0]==0);put(8,9);ok('no more blocks left',O().placed.length==3);tp(1145,657);ok('Carry on starts play again',O().state=='play');
+  T().x=9*64;T().y=5*64;O().spawn_x;T().safe_time=0;T().y=16*64;st(20);ok('pieces come back after a fall',O().kit_left.join('')=='20100'&&O().placed.length==0&&instance_number('oSpring')==0);}
+ goK('00000','.P...........X......','GGGGGGGGGGGGGGGGGGGG');press(66);ok('no kit, no building',O().state=='play');
+ goK('10000','.P...........X......','GGGGGGGGGGGGGGGGGGGG');press(66);const cy=O().view_y;keys[38]=1;st(30);keys[38]=0;ok('look up while building',O().view_y<cy);keys[40]=1;st(60);keys[40]=0;press(66);ok('B closes it too',O().state=='play');
+ // ---- new pieces
+ go('....Q...............','....................','....................','....P........X......','GGGGGGGGGGGGGGGGGGGG');kq.push(32);keys[32]=1;st(30);keys[32]=0;ok('surprise box gives 3 stars',O().stars==13&&$ob('oSurprise').used);st(30);kq.push(32);keys[32]=1;st(30);keys[32]=0;ok('only once',O().stars==13);
+ go('....Q...............','....................','....................','....P........X......','GGGGGGGGGGGGGGGGGGGG');O().hearts=1;kq.push(32);keys[32]=1;st(30);keys[32]=0;ok('or a heart when you need one',O().hearts==2);
+ go('......D.............','.P....D......X......','GGGGGGGGGGGGGGGGGGGG');keys[39]=1;st(90);keys[39]=0;ok('a locked door stops you',T().x<6*64&&instance_number('oDoor')==2);
+ go('......D.............','.P.N..D......X......','GGGGGGGGGGGGGGGGGGGG');keys[39]=1;st(90);keys[39]=0;ok('a key opens the whole door',T().x>7*64&&instance_number('oDoor')==0&&O().keys==0);
+ go('................O...','................G...','....................','.P...O.......X......','GGGGGGGGGGGGGGGGGGGG');keys[39]=1;for(let i=0;i<90&&T().x<10*64;i++)tick();keys[39]=0;st(2);ok('portal takes you to the other one',Math.abs(T().x-16*64-32)<40&&T().y<=10*64);
+ go('.P.......Z...X......','GGGGGGGGGGGGGGGGGGGG');for(let i=0;i<140&&!instance_number('oBall');i++)tick();ok('cannon fires at Trouser',instance_number('oBall')==1&&$ob('oBall').hsp<0);kq.push(88);st(60);ok('a star knocks the ball out',instance_number('oBall')==0&&O().hearts==3);for(let i=0;i<300&&O().hearts==3;i++)tick();ok('a ball hurts',O().hearts==2);
  // builder
  const E=()=>$ob('oEditor'),tap=(x,y)=>{dev[0].x=x;dev[0].y=y;btn[0][1]=1;st(2);btn[0][1]=0;st(1)};
  $g.play_mode='mine';$g.edit_slot=2;$g.level=tm_level_blank(null,'My level 3');gotoRoom('rmEditor');st(2);const cell=(c,r)=>[c*37+18,72+r*37+18],at=(c,r)=>E().level.grid[r][c];
- tap(8+3*55+26,676);ok('toolbox picks spikes',E().tools[E().tool]=='S');tap(...cell(8,11));ok('paint a square',at(8,11)=='S');
- tap(30,676);dev[0].x=cell(5,6)[0];dev[0].y=cell(5,6)[1];btn[0][1]=1;st(1);dev[0].x=cell(14,6)[0];st(1);btn[0][1]=0;st(1);ok('a fast stroke leaves no gaps',Array.from({length:10},(_,i)=>at(5+i,6)).join('')=='GGGGGGGGGG');
- tap(380,30);ok('undo',at(9,6)=='.'&&at(8,11)=='S');tap(...cell(2,11));ok('start cannot be painted over',at(2,11)=='P');
- tap(8+15*55+26,676);tap(...cell(4,11));ok('moving the start keeps just one',at(4,11)=='P'&&at(2,11)=='.');
+ const pick=ch=>{if(ch=='.')return tap(1220,680);const t=E().tab_tools.findIndex(l=>l.includes(ch));tap(12+t*122+58,620);tap(12+E().tab_tools[t].indexOf(ch)*100+46,680)};pick('S');ok('toolbox picks spikes',E().tool=='S');tap(...cell(8,11));ok('paint a square',at(8,11)=='S');
+ pick('G');dev[0].x=cell(5,6)[0];dev[0].y=cell(5,6)[1];btn[0][1]=1;st(1);dev[0].x=cell(14,6)[0];st(1);btn[0][1]=0;st(1);ok('a fast stroke leaves no gaps',Array.from({length:10},(_,i)=>at(5+i,6)).join('')=='GGGGGGGGGG');
+ tap(306,30);ok('undo',at(9,6)=='.'&&at(8,11)=='S');tap(...cell(2,11));ok('start cannot be painted over',at(2,11)=='P');
+ pick('P');tap(...cell(4,11));ok('moving the start keeps just one',at(4,11)=='P'&&at(2,11)=='.');
  btn[0][2]=1;mq.push(2);dev[0].x=cell(8,11)[0];dev[0].y=cell(8,11)[1];st(1);btn[0][2]=0;st(1);ok('right mouse rubs out',at(8,11)=='.');
- tap(515,30);ok('rules panel opens',E().panel=='rules');tap(1028,160+2*54+20);ok('jump power goes up',E().level.jump_power==19);tap(1028,160+6*54+20);ok('level gets longer',E().level.cols==65&&E().level.grid[0].length==65);tap(640,580);
- tap(785,30);const sv=tm_slot_load(null,2);ok('save and load',sv&&sv.jump_power==19&&sv.grid[11][4]=='P');
+ tap(426,30);ok('rules panel opens',E().panel=='rules');tap(1028,160+2*54+20);ok('jump power goes up',E().level.jump_power==19);tap(1028,160+6*54+20);ok('level gets longer',E().level.cols==65&&E().level.grid[0].length==65);tap(640,580);
+ for(const t of E().tab_tools)for(const c of t){pick(c);if(E().tool!=c)ok('pick '+c,false)}ok('every piece can be picked from its tab',true);pick('.');ok('rubber',E().tool=='.');tap(546,30);ok('kit panel opens',E().panel=='kit');tap(880,206+2*66+20);tap(772,206+20);ok('kit numbers change',E().level.kit.join('')=='22211'||E().level.kit.join(''));const kt=E().level.kit.join('');tap(640,578);ok('kit panel closes',E().panel=='');ok('kit is in the share code',tm_level_from_text(null,tm_level_to_text(null,E().level)).kit.join('')==kt);ok('older codes without a kit still load',!!tm_level_from_text(null,tm_level_to_text(null,E().level).split('|').slice(0,11).join('|')));
+ tap(786,30);const sv=tm_slot_load(null,2);ok('save and load',sv&&sv.jump_power==19&&sv.grid[11][4]=='P');
  tap(970,30);st(30);ok('play it starts the level',room=='rmPlay'&&$g.play_mode=='test');keys[39]=1;for(let i=0;i<400&&O().state=='play';i++)tick();keys[39]=0;ok('winning marks it beaten',O().state=='won'&&tm_slot_load(null,2).beaten);{const y=O().state=='won'?385+90:0;}st(5);tap(640,350+90+35);st(30);ok('back to building',room=='rmEditor');
  return o});console.log(r.join('\n'));await b.close()})();

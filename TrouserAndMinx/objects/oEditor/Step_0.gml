@@ -42,7 +42,7 @@ if (_in_grid && (global.click || mouse_check_button_pressed(mb_right))) {
 if (!_left && !_right) painting = false;
 
 if (painting && _in_grid) {
-    var _ch = _right ? "." : tools[tool];
+    var _ch = _right ? "." : tool;
     // fill in every square between the last one and this one, so quick strokes have no gaps
     var _steps = max(abs(_c - last_c), abs(_r - last_r), 1);
     if (_ch == "P" || _ch == "X") {

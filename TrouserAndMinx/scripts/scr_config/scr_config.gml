@@ -27,6 +27,8 @@
 #macro MOVER_RANGE     3      // how many squares it goes each way
 #macro CRUMBLE_FRAMES  32     // how long a crumbling block holds you up
 #macro CRUMBLE_BACK    180    // how long before it comes back
+#macro CANNON_REST     130    // how long between cannon balls
+#macro BALL_SPEED      4.5    // how fast a cannon ball flies
 #macro DRAG_SPEED      12     // how fast Minx can move a blue block
 
 #macro MY_SLOTS        8      // how many levels you can save
@@ -41,10 +43,15 @@
 //   E  slime          K  prickle         Y  bee
 //   W  platform that moves sideways      V  platform that moves up and down
 //   R  crumbling block                   C  checkpoint
+//   Q  surprise box (bump it from below) O  portal
+//   N  key            D  locked door     Z  cannon
 //   P  start          X  exit flag
 //   b  bush           g  grass           r  rock
 //   f  fence          a  arrow sign
-#macro LEVEL_LETTERS   ".GHBST*LMEKYWVRCPXbgrfa"
+#macro LEVEL_LETTERS   ".GHBST*LMEKYWVRQNDOZCPXbgrfa"
+
+// The pieces you can place while playing, in the order they appear in the kit.
+#macro KIT_LETTERS     "GHTWV"
 
 /// Runs once when the game opens.
 function tm_setup() {
@@ -70,8 +77,8 @@ function tm_setup() {
     tm_story_setup();
     // how many of the three stars each level has earned, and the quickest time
     for (var _i = 0; _i < array_length(global.story); _i++) {
-        global.best_stars[_i] = ini_read_real("stars", string(_i), 0);
-        global.best_time[_i]  = ini_read_real("time", string(_i), 0);
+        global.best_stars[_i] = ini_read_real("stars", global.story[_i].title, 0);
+        global.best_time[_i]  = ini_read_real("time", global.story[_i].title, 0);
     }
     ini_close();
 }
@@ -82,8 +89,8 @@ function tm_save_settings() {
     ini_write_real("sound", "effects", global.sfx_on ? 1 : 0);
     ini_write_real("story", "unlocked", global.unlocked);
     for (var _i = 0; _i < array_length(global.story); _i++) {
-        ini_write_real("stars", string(_i), global.best_stars[_i]);
-        ini_write_real("time", string(_i), global.best_time[_i]);
+        ini_write_real("stars", global.story[_i].title, global.best_stars[_i]);
+        ini_write_real("time", global.story[_i].title, global.best_time[_i]);
     }
     ini_close();
 }

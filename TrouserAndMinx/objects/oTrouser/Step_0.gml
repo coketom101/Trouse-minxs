@@ -110,7 +110,16 @@ if (!tm_move_x(_mx)) { hsp = 0; part_x = 0; dash_t = 0; }
 part_y += vsp;
 var _my = round(part_y);
 part_y -= _my;
-if (!tm_move_y(_my)) { vsp = 0; part_y = 0; springing = false; }
+if (!tm_move_y(_my)) {
+    if (_my < 0) {
+        // bumped our head: is it a surprise box?
+        var _box = instance_place(x, y - 2, oSurprise);
+        if (_box != noone) { with (_box) event_user(0); }
+    }
+    vsp = 0;
+    part_y = 0;
+    springing = false;
+}
 x = clamp(x, 18, oGame.level_w - 18);
 
 // ---- 5. THROW A STAR ----
@@ -131,6 +140,7 @@ var _hit = instance_place(x, y, oPickup);
 if (_hit != noone) {
     if (_hit.object_index == oStar)  { oGame.stars += 3;  tm_sound(sndPickup); }
     if (_hit.object_index == oHeart) { oGame.hearts += 1; tm_sound(sndHeart); }
+    if (_hit.object_index == oKey)   { oGame.keys += 1;   tm_sound(sndHeart); tm_say("You found a key!"); }
     if (_hit.object_index == oGem)   { oGame.gems += 1;   tm_sound(sndPickup); }
     tm_puff(_hit.x, _hit.y, c_yellow, 8);
     instance_destroy(_hit);
@@ -143,6 +153,44 @@ if (_hit != noone && vsp >= 0) {
     _hit.boing = 12;
     squash = 1.4;
     tm_sound(sndSpring);
+}
+
+_hit = instance_place(x + face * 4, y, oDoor);
+if (_hit != noone) {
+    if (oGame.keys > 0) {
+        // the whole doorway opens, however tall it is
+        oGame.keys -= 1;
+        var _dx = _hit.x;
+        var _dy = _hit.y;
+        with (oDoor) {
+            if (x == _dx && abs(y - _dy) <= CELL * 3) {
+                tm_puff(x + CELL / 2, y + CELL / 2, c_yellow, 10);
+                instance_destroy();
+            }
+        }
+        tm_sound(sndFlag);
+    } else if (global.message_t <= 0) {
+        tm_say("Locked! Find a key.");
+    }
+}
+
+if (port_rest > 0) port_rest -= 1;
+_hit = instance_place(x, y, oPortal);
+if (_hit != noone && port_rest <= 0 && instance_number(oPortal) > 1) {
+    var _next = (_hit.num + 1) mod instance_number(oPortal);
+    var _px = x;
+    var _py = y;
+    with (oPortal) {
+        if (num == _next) { _px = x; _py = y + 40; }
+    }
+    tm_puff(x, y - 30, make_colour_rgb(120, 225, 255), 16);
+    x = _px;
+    y = _py;
+    part_x = 0;
+    part_y = 0;
+    port_rest = 45;
+    tm_puff(x, y - 30, make_colour_rgb(200, 170, 255), 16);
+    tm_sound(sndMagic);
 }
 
 _hit = instance_place(x, y, oCheckpoint);
@@ -211,6 +259,7 @@ if (_lost) {
     part_y = 0;
     trail = [];
     // put the blue blocks back, in case we are stuck
+    tm_build_reset();
     with (oBlock) { x = home_x; y = home_y; held = false; }
 } else if (_bumped) {
     // enemies knock us back

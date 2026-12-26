@@ -87,6 +87,8 @@ function tm_key_dash_pressed() {
     return keyboard_check_pressed(vk_shift) || keyboard_check_pressed(ord("C")) || (global.pad.dash && !global.pad_old.dash);
 }
 
+function tm_key_build_pressed() { return keyboard_check_pressed(ord("B")); }
+
 /// Escape on a keyboard, or the Back button on an Android phone.
 function tm_key_back() {
     return keyboard_check_pressed(vk_escape) || (os_type == os_android && keyboard_check_pressed(vk_backspace));

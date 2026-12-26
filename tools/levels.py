@@ -1,7 +1,7 @@
 import json
 H=14
 class L:
-    def __init__(s,name,theme,magic,w,tip=''): s.tip=tip;s.name=name;s.theme=theme;s.magic=magic;s.w=w;s.g=[['.']*w for _ in range(H)];s.sol=None
+    def __init__(s,name,theme,magic,w,tip='',kit='11000'): s.kit=kit; s.tip=tip;s.name=name;s.theme=theme;s.magic=magic;s.w=w;s.g=[['.']*w for _ in range(H)];s.sol=None
     def r(s,x,y,w,h,c='G'):
         for j in range(y,y+h):
             for i in range(x,x+w): s.g[j][i]=c
@@ -14,8 +14,9 @@ class L:
     def solved(s):  # rows with blue blocks moved / magic placed where a player would put them
         g=[r[:] for r in s.g]
         if s.sol:
-            mv,mg=s.sol
+            mv,mg=s.sol[:2]
             for (a,b),(c,d) in mv: assert g[b][a]=='B',(s.name,a,b); g[b][a]='.'; g[d][c]='B'
+            for c,d,k in (s.sol[2] if len(s.sol)>2 else []): assert g[d][c]=='.',(s.name,c,d,g[d][c]); g[d][c]={'G':'B'}.get(k,k)
             for c,d in mg: assert g[d][c]=='.',(s.name,c,d,g[d][c]); g[d][c]='B'
         return [''.join(r) for r in g]
 A=[]
@@ -39,6 +40,13 @@ l.r(29,12,8,2).p(30,11,'CggSSg')
 l.r(39,9,2,5).p(39,8,'M').r(41,12,9,2).p(42,11,'E * E b')
 l.r(43,8,4,1,'H').p(44,7,'MM')
 l.r(50,9,3,5).p(51,8,'E').r(55,11,11,3).p(56,10,'gSbCrg  X')
+# --------------------------------------------------- building while you play
+l=L('Bridge Builder',0,0,62,'build','42000');A.append(l)
+l.r(0,12,8,2).p(1,11,'bPg a').p(14,8,'M')
+l.r(20,11,5,3).p(21,10,'gC b')
+l.p(30,7,'M').r(36,9,4,5).p(37,8,'gE').p(45,6,'M')
+l.r(51,10,11,4).p(52,9,'gC r b  X')
+l.sol=([],[],[(12,11,'G'),(16,11,'G'),(28,10,'G'),(32,9,'G'),(43,9,'H'),(47,9,'H')])
 # --------------------------------------------------- dash
 l=L('Dash Away',0,0,64,'dash');A.append(l)
 l.r(0,12,9,2).p(1,11,'bPg  a')
@@ -71,6 +79,12 @@ l.r(38,5,3,9).p(39,4,'b')
 l.r(43,12,8,2).p(44,11,'C KgT')
 l.r(51,7,4,1,'H').p(52,6,'MM')
 l.r(56,8,6,6).p(57,7,'gb X')
+# --------------------------------------------------- build a way up
+l=L('High Hopes',1,0,60,'high','30200');A.append(l)
+l.r(0,12,14,2).p(1,11,'bPg *a E').r(14,5,6,9).r(13,7,1,5,'S').p(15,4,'gM b')
+l.r(20,12,10,2).p(21,11,'gC *g').r(30,4,5,10).r(29,6,1,6,'S').p(31,3,'gMC')
+l.r(35,8,8,6).p(37,7,'E  K').p(45,5,'M').r(48,9,12,5).p(49,8,'gC rb   X')
+l.sol=([],[],[(9,11,'G'),(9,10,'T'),(26,11,'G'),(26,10,'G'),(26,9,'T')])
 # --------------------------------------------------- riding and crumbling
 l=L('Moving On',1,0,72,'ride');A.append(l)
 l.r(0,12,8,2).p(1,11,'bPg a')
@@ -94,6 +108,13 @@ l.r(42,8,4,4).p(43,7,'gK').p(40,5,'B')
 l.r(49,9,3,3).p(49,8,'S S').p(50,8,'M').r(46,11,3,1,'S')
 l.p(54,11,'g r X')
 l.sol=([((8,10),(6,8)),((8,11),(5,8)),((20,10),(22,9)),((20,11),(23,8)),((37,10),(35,8)),((37,11),(34,8)),((40,5),(40,10))],[])
+# --------------------------------------------------- keys, doors, portals and surprises
+l=L('Key Quest',2,0,64,'keys');A.append(l)
+l.r(0,12,64,2).p(1,11,'bPg').p(7,8,'Q').p(10,8,'Q').r(13,8,4,1,'H').p(14,7,'gN').p(12,11,'E')
+l.r(20,0,2,10).p(20,10,'D').p(20,11,'D').p(18,11,'a')
+l.p(23,11,'C g').p(26,8,'M').p(29,11,'O').r(32,0,2,12).p(30,8,'Q')
+l.r(34,6,6,1).p(36,5,'O').p(39,5,'N').r(42,9,4,1,'H').p(43,8,'M').p(37,11,'E').p(44,11,'K').p(47,8,'Q')
+l.r(51,0,2,10).p(51,10,'D').p(51,11,'D').p(49,11,'a').p(54,11,'C b gM  X')
 # --------------------------------------------------- wall jumps
 l=L('Up the Wall',3,0,56,'wall');A.append(l)
 l.r(0,12,56,2).r(0,0,56,1).p(1,11,'rPg a')
@@ -135,6 +156,14 @@ l.p(31,8,'Y').p(31,5,'M').r(34,10,5,4).p(35,9,'C E')
 l.p(43,10,'W').p(43,7,'Y').r(48,8,3,6).p(49,7,'L')
 l.r(51,12,8,2).p(52,11,'g C E').p(55,8,'Y').p(55,5,'M')
 l.r(59,9,2,5).p(64,8,'V').p(64,2,'M').r(68,6,10,8).p(69,5,'g bE  X').p(72,3,'Y')
+# --------------------------------------------------- cannons
+l=L('Cannon Canyon',3,0,76,'cannon','32100');A.append(l)
+l.r(0,12,16,2).p(1,11,'rPg a').p(9,8,'M').r(16,10,3,4).p(18,9,'Z')
+l.r(19,12,6,2).p(21,11,'gC')
+l.r(30,11,4,3).p(31,10,'gM').r(38,9,3,5).p(40,8,'Z')
+l.r(41,12,7,2).p(43,11,'C E')
+l.r(48,8,3,6).p(49,7,'M').r(51,12,8,2).p(53,11,'gL')
+l.r(59,9,3,5).p(61,8,'Z').r(62,12,14,2).p(64,11,'Cg K rgffX').p(67,8,'M')
 # 8 -------------------------------------------------- everything
 l=L('The Big Adventure',1,6,96);A.append(l)
 l.r(0,12,9,2).p(1,11,'bPg a E')
@@ -152,15 +181,15 @@ l.sol=([((37,5),(37,6)),((39,9),(40,7))],[(50,8),(51,8),(52,9),(57,9),(58,9),(60
 def gml():
     o='// The story levels. Each letter is one square: the key is at the top of scr_config.\n// Try changing a few letters and pressing F5!\n\nfunction tm_story_setup() {\n    global.story = [];\n'
     for l in A:
-        o+=f'\n    array_push(global.story, tm_level_from_rows("{l.name}", {l.theme}, {l.magic}, [\n'+',\n'.join(f'        "{r}"' for r in l.rows())+'\n    ]'+(f', "{l.tip}"' if l.tip else '')+'));\n'
+        o+=f'\n    array_push(global.story, tm_level_from_rows("{l.name}", {l.theme}, {l.magic}, [\n'+',\n'.join(f'        "{r}"' for r in l.rows())+'\n    ]'+f', "{l.tip}", "{l.kit}"'+'));\n'
     return o+'}\n'
 if __name__=='__main__':
     for l in A:
         t=''.join(l.rows()); assert t.count('P')==1 and t.count('X')==1,(l.name,t.count('P'),t.count('X'))
-        assert all(c in '.GHBST*LMEKYWVRCPXbgrfa' for c in t)
+        assert all(c in '.GHBST*LMEKYWVRQNDOZCPXbgrfa' for c in t)
         # nothing that needs a floor may float
         for y in range(H-1):
             for x in range(l.w):
-                if l.g[y][x] in 'EKCPXbgrfaT' and l.g[y+1][x] not in 'GHBR': print('floating',l.name,x,y,l.g[y][x])
+                if l.g[y][x] in 'EKCPXbgrfaTOZ' and l.g[y+1][x] not in 'GHBRQZ': print('floating',l.name,x,y,l.g[y][x])
     open('/tmp/tm/src/scripts/scr_story_levels.gml','w').write(gml())
     json.dump([dict(name=l.name,rows=l.rows(),solved=l.solved(),magic=l.magic) for l in A],open('/tmp/tm/build/levels.json','w'))

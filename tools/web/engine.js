@@ -1,6 +1,6 @@
 // A small stand-in for GameMaker's runner so the same GML can be played in a browser.
 const VW=1280,VH=720,cv=document.getElementById('c'),mainx=cv.getContext('2d');let cx=mainx;
-const noone=null,c_white=0xffffff,c_black=0,c_red=0x0000ff,c_yellow=0x00ffff,c_aqua=0xffff00,c_lime=0x00ff00,c_gray=0x808080;
+const noone=null,c_white=0xffffff,c_black=0,c_red=0x0000ff,c_yellow=0x00ffff,c_aqua=0xffff00,c_lime=0x00ff00,c_gray=0x808080,c_ltgray=0xc0c0c0;
 const vk_left=37,vk_up=38,vk_right=39,vk_down=40,vk_space=32,vk_escape=27,vk_enter=13,vk_control=17,vk_shift=16,vk_backspace=8,vk_f11=122,mb_left=1,mb_right=2,cr_none=0;
 const os_windows=0,os_android=4,os_ios=3,kbv_type_default=0,kbv_returnkey_done=0,kbv_autocapitalize_words=0,view_camera=[0],matrix_world=2;
 let os_type=(matchMedia('(pointer:coarse)').matches||/[?&]touch/.test(location.search))?os_android:os_windows;
@@ -9,7 +9,7 @@ let room=null,nextRoom=null,frame=0,insts=[],grid=new Map(),cam=[0,0],dcol='#fff
 const abs=Math.abs,sign=Math.sign,floor=Math.floor,ceil=Math.ceil,sin=Math.sin,max=Math.max,min=Math.min,clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 const round=v=>{const f=Math.floor(v),d=v-f;return d<.5?f:d>.5?f+1:(f%2?f+1:f)};
 const random=n=>Math.random()*n,random_range=(a,b)=>a+Math.random()*(b-a),irandom_range=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),randomise=()=>{};
-const array_create=(n,v=0)=>Array(n).fill(v),array_length=a=>a.length,array_push=(a,...v)=>{a.push(...v)},array_pop=a=>a.pop(),array_delete=(a,i,n)=>{a.splice(i,n)};
+const array_create=(n,v=0)=>Array(n).fill(v),array_length=a=>a.length,array_copy=(d,i,s,j,n)=>{for(let k=0;k<n;k++)d[i+k]=s[j+k]},array_push=(a,...v)=>{a.push(...v)},array_pop=a=>a.pop(),array_delete=(a,i,n)=>{a.splice(i,n)};
 const string=v=>typeof v=='number'&&!Number.isInteger(v)?v.toFixed(2):String(v),string_length=s=>s.length,string_char_at=(s,i)=>s[i-1]||'',string_copy=(s,i,n)=>s.substr(i-1,n),string_pos=(a,b)=>b.indexOf(a)+1,string_digits=s=>s.replace(/\D/g,''),string_trim=s=>s.trim(),string_split=(s,d)=>s.split(d),string_format=(v,a,b)=>v.toFixed(b),ord=s=>s.charCodeAt(0),real=Number,is_undefined=v=>v===undefined;
 const make_colour_rgb=(r,g,b)=>r|g<<8|b<<16,css=c=>`rgb(${c&255},${c>>8&255},${c>>16&255})`,merge_colour=(a,b,t)=>{const f=s=>Math.round(lerp(a>>s&255,b>>s&255,t))<<s;return f(0)|f(8)|f(16)};
 // ---- saves
@@ -53,7 +53,7 @@ const draw_set_colour=c=>{dcol=css(c);cx.fillStyle=cx.strokeStyle=dcol},draw_set
 const draw_roundrect_ext=(a,b,c,d,rx,ry,o)=>{cx.beginPath();cx.roundRect(a,b,c-a,d-b,rx/2);cx.fillStyle=dcol;o?cx.stroke():cx.fill()},draw_rectangle=(a,b,c,d,o)=>{cx.fillStyle=cx.strokeStyle=dcol;if(o)cx.strokeRect(a+.5,b+.5,c-a,d-b);else cx.fillRect(a,b,c-a+1,d-b+1)},draw_line=(a,b,c,d)=>{cx.strokeStyle=dcol;cx.lineWidth=1;cx.beginPath();cx.moveTo(a+.5,b+.5);cx.lineTo(c+.5,d+.5);cx.stroke()};
 const sprite_get_width=s=>SPR[s].w,sprite_get_height=s=>SPR[s].h,sprite_get_xoffset=s=>SPR[s].ox,sprite_get_yoffset=s=>SPR[s].oy;
 const K=1.5,base=(a,d,x,y)=>cx.setTransform(a*K,0,0,d*K,Math.round(x*K),Math.round(y*K));const matrix_build=(x,y,z,a,b,c,sx,sy)=>[x,y,sx,sy],matrix_build_identity=()=>[0,0,1,1],matrix_set=(_,m)=>base(m[2],m[3],m[0]-view[0],m[1]-view[1]);
-const camera_set_view_pos=(c,x,y)=>{cam=[x,y]},display_set_gui_size=()=>{},gpu_set_texfilter=()=>{},window_set_cursor=()=>{},window_get_fullscreen=()=>!!document.fullscreenElement,window_set_fullscreen=f=>{try{f?document.documentElement.requestFullscreen():document.exitFullscreen()}catch(e){}},game_end=()=>{room_goto('rmTitle')};
+const camera_set_view_pos=(c,x,y)=>{cam=[x,y]},display_set_gui_size=()=>{},gpu_set_texfilter=()=>{},window_set_cursor=()=>{},window_get_fullscreen=()=>!!document.fullscreenElement,window_set_fullscreen=f=>{try{f?document.documentElement.requestFullscreen():document.exitFullscreen()}catch(e){}},game_end=()=>{window.TMApp?TMApp.close():room_goto('rmTitle')};
 // ---- instances
 let nid=0;const STATIC=new Set(['oGround','oThin','oSpike']);
 const isa=(o,t)=>{for(;o;o=OBJ[o].parent)if(o==t)return true;return false};
@@ -62,7 +62,7 @@ function instance_create_depth(x,y,d,o){const i={id:++nid,object_index:o,x,y,dep
  i.$step=find(o,'Step_0');i.$draw=find(o,'Draw_0');insts.push(i);if(STATIC.has(o)){const k=Math.floor(x/64)+','+Math.floor(y/64);(grid.get(k)||grid.set(k,[]).get(k)).push(i)}find(o,'Create_0')?.(i);return i}
 const event_inherited=i=>{const s=curEv;const f=OBJ[s.o].parent;let o=f;for(;o;o=OBJ[o].parent)if($ev[o][s.e]){$ev[o][s.e](i);return}};let curEv={o:null,e:'Create_0'};
 const event_user=(i,n)=>find(i.object_index,'Other_1'+n)?.(i),instance_destroy=(s,t)=>{(t||s).$dead=true};
-const all=o=>insts.filter(i=>!i.$dead&&isa(i.object_index,o)),instance_exists=o=>insts.some(i=>!i.$dead&&isa(i.object_index,o)),instance_number=o=>all(o).length,$ob=o=>insts.find(i=>!i.$dead&&i.object_index==o),$with=o=>o===null?[]:typeof o=='string'?all(o):[o];
+const all=o=>insts.filter(i=>!i.$dead&&isa(i.object_index,o)),instance_exists=o=>o&&typeof o=='object'?!o.$dead:insts.some(i=>!i.$dead&&isa(i.object_index,o)),instance_find=(o,i)=>all(o)[i]||null,instance_number=o=>all(o).length,$ob=o=>insts.find(i=>!i.$dead&&i.object_index==o),$with=o=>o===null?[]:typeof o=='string'?all(o):[o];
 function box(i,x,y){const S=SPR[i.sprite_index];if(!S)return null;const b=S.bbox,a=i.image_xscale,d=i.image_yscale;return[x+(b[0]-S.ox)*a,y+(b[1]-S.oy)*d,x+(b[2]+1-S.ox)*a,y+(b[3]+1-S.oy)*d]}
 function hit(b,o,not){const chk=i=>{if(i===not||i.$dead||!isa(i.object_index,o))return false;const c=box(i,i.x,i.y);return c&&c[0]<b[2]&&c[2]>b[0]&&c[1]<b[3]&&c[3]>b[1]};
  if(o=='oSolid'||STATIC.has(o))for(let gx=Math.floor(b[0]/64);gx<=Math.floor((b[2]-.001)/64);gx++)for(let gy=Math.floor(b[1]/64);gy<=Math.floor((b[3]-.001)/64);gy++){const l=grid.get(gx+','+gy);if(l)for(const i of l)if(chk(i))return i}

@@ -1,7 +1,7 @@
 import json
 from PIL import Image
 B='/tmp/tm/build';m=json.load(open(B+'/sprites.json'));import os;O='/tmp/tm/out/spritesheets';os.makedirs(O,exist_ok=True)
-G={'characters':['sTrouserIdle','sTrouserRun','sTrouserAir','sTrouserDash','sTrouserSlide','sMinx','sSlime','sPrickle','sBee'],'level-pieces':['sGround','sThin','sBlock','sMagic','sCrumble','sMover','sSpikeUp','sSpikeDown','sSpikeLeft','sSpikeRight','sSpring','sFlagLimp','sFlagBlue','sFlagExit','sBush','sGrass','sRock','sFence','sArrow'],'items-and-buttons':['sStar','sShot','sHeart','sGem','sClock','sLock','sPuff','sGlow','sShadow','sRubber','sButton','sPanel','sPill','sPad','sLogo'],'letters':['sFont'],'backgrounds':['sSky','sHillsFar','sHillsMid','sHillsNear','sMist','sVignette']}
+G={'characters':['sTrouserIdle','sTrouserRun','sTrouserAir','sTrouserDash','sTrouserSlide','sMinx','sSlime','sPrickle','sBee','sBall'],'level-pieces':['sGround','sThin','sBlock','sMagic','sCrumble','sMover','sSurprise','sDoor','sPortal','sCannon','sSpikeUp','sSpikeDown','sSpikeLeft','sSpikeRight','sSpring','sFlagLimp','sFlagBlue','sFlagExit','sBush','sGrass','sRock','sFence','sArrow'],'items-and-buttons':['sStar','sShot','sHeart','sGem','sKey','sClock','sLock','sPuff','sGlow','sShadow','sRubber','sButton','sPanel','sPill','sPad','sLogo'],'letters':['sFont'],'backgrounds':['sSky','sHillsFar','sHillsMid','sHillsNear','sMist','sVignette']}
 assert sorted(sum(G.values(),[]))==sorted(m),set(m)^set(sum(G.values(),[]))
 idx={}
 for g,ns in G.items():

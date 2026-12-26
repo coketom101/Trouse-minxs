@@ -20,7 +20,7 @@ os.makedirs(SRC+'/scripts',exist_ok=True)
 open(SRC+'/scripts/scr_font.gml','w').write('// How wide each letter in sFont is, from space (32) to ~ (126).\nglobal.font_widths = [\n'+''.join('    '+', '.join(map(str,ws[i:i+16]))+(',\n' if i+16<95 else '\n') for i in range(0,95,16))+'];\n')
 # --- sprites
 meta=json.load(open(B+'/sprites.json'))
-grp=lambda n:'Sprites/'+('Trouser and Minx' if n.startswith(('sTrouser','sMinx','sShot')) else 'Enemies' if n in('sSlime','sPrickle','sBee') else 'Background' if n in('sSky','sHillsFar','sHillsMid','sHillsNear','sMist','sVignette') else 'Screen' if n in('sPad','sFont','sRubber','sPuff','sGlow','sButton','sPanel','sPill','sLogo','sLock','sShadow','sClock') else 'Scenery' if n in('sBush','sGrass','sRock','sFence','sArrow') else 'Level pieces')
+grp=lambda n:'Sprites/'+('Trouser and Minx' if n.startswith(('sTrouser','sMinx','sShot')) else 'Enemies' if n in('sSlime','sPrickle','sBee','sBall') else 'Background' if n in('sSky','sHillsFar','sHillsMid','sHillsNear','sMist','sVignette') else 'Screen' if n in('sPad','sFont','sRubber','sPuff','sGlow','sButton','sPanel','sPill','sLogo','sLock','sShadow','sClock') else 'Scenery' if n in('sBush','sGrass','sRock','sFence','sArrow') else 'Level pieces')
 for n,m in sorted(meta.items()):
     sp={'name':n,'path':f'sprites/{n}/{n}.yy'}; ly=gid(n,'layer'); fr=[gid(n,'f',i) for i in range(m['n'])]
     for i,f in enumerate(fr):
@@ -44,7 +44,7 @@ for f in sorted(glob.glob(B+'/snd/*')):
     else: dur=32.0
     add('sounds',n,base('GMSound',n,'Sounds',audioGroupId={'name':'audiogroup_default','path':'audiogroups/audiogroup_default'},bitDepth=1,bitRate=128,compression=0 if fn.endswith('wav') else 1,conversionMode=0,duration=round(dur,6),preload=False,sampleRate=44100,soundFile=fn,type=0,volume=0.8 if n!='musTheme' else 0.45))
 # --- scripts
-order=['scr_config','scr_story_levels','scr_input','scr_level','scr_move','scr_ui','scr_font']
+order=['scr_config','scr_story_levels','scr_input','scr_level','scr_build','scr_move','scr_ui','scr_font']
 for n in order:
     add('scripts',n,base('GMScript',n,'Scripts',isCompatibility=False,isDnD=False)); shutil.copy(f'{SRC}/scripts/{n}.gml',f'{P}/scripts/{n}/{n}.gml')
 # --- objects:  name: (sprite, parent, persistent, folder)
@@ -52,7 +52,7 @@ O={'oControl':(None,None,True,'Screens'),'oTitle':(None,None,0,'Screens'),'oLeve
 'oTrouser':('sTrouserIdle',None,0,'Heroes'),'oMinx':(None,None,0,'Heroes'),'oShot':('sShot',None,0,'Heroes'),
 'oSolid':(None,None,0,'Level pieces'),'oGround':('sGround','oSolid',0,'Level pieces'),'oBlock':('sBlock','oSolid',0,'Level pieces'),'oMagic':('sMagic','oSolid',0,'Level pieces'),'oThin':('sThin',None,0,'Level pieces'),'oSpike':('sSpikeUp',None,0,'Level pieces'),'oSpring':('sSpring',None,0,'Level pieces'),'oCheckpoint':('sFlagBlue',None,0,'Level pieces'),'oExit':('sFlagExit',None,0,'Level pieces'),'oScenery':('sBush',None,0,'Level pieces'),
 'oPickup':(None,None,0,'Pickups'),'oStar':('sStar','oPickup',0,'Pickups'),'oHeart':('sHeart','oPickup',0,'Pickups'),'oGem':('sGem','oPickup',0,'Pickups'),
-'oEnemy':(None,None,0,'Enemies'),'oSlime':('sSlime','oEnemy',0,'Enemies'),'oPrickle':('sPrickle','oEnemy',0,'Enemies'),'oBee':('sBee','oEnemy',0,'Enemies'),'oMover':('sMover','oThin',0,'Level pieces'),'oCrumble':('sCrumble','oSolid',0,'Level pieces'),'oPuff':('sPuff',None,0,'Screens')}
+'oEnemy':(None,None,0,'Enemies'),'oSlime':('sSlime','oEnemy',0,'Enemies'),'oPrickle':('sPrickle','oEnemy',0,'Enemies'),'oBee':('sBee','oEnemy',0,'Enemies'),'oMover':('sMover','oThin',0,'Level pieces'),'oCrumble':('sCrumble','oSolid',0,'Level pieces'),'oSurprise':('sSurprise','oSolid',0,'Level pieces'),'oDoor':('sDoor','oSolid',0,'Level pieces'),'oPortal':('sPortal',None,0,'Level pieces'),'oCannon':('sCannon','oSolid',0,'Level pieces'),'oBall':('sBall','oEnemy',0,'Enemies'),'oKey':('sKey','oPickup',0,'Pickups'),'oPuff':('sPuff',None,0,'Screens')}
 ET={'Create':0,'Destroy':1,'Alarm':2,'Step':3,'Other':7,'Draw':8}
 objmeta={}
 for n,(s,par,pers,fo) in O.items():
@@ -84,6 +84,7 @@ yyp={'$GMProject':'v1','%Name':NAME,'AudioGroups':[{'$GMAudioGroup':'v1','%Name'
 'configs':{'children':[],'name':'Default'},'defaultScriptType':1,'Folders':[{'$GMFolder':'','%Name':f.split('/')[-1],'folderPath':f'folders/{f}.yy','name':f.split('/')[-1],'resourceType':'GMFolder','resourceVersion':'2.0'} for f in sorted(allf)],
 'ForcedPrefabProjectReferences':[],'IncludedFiles':[],'isEcma':False,'LibraryEmitters':[],'MetaData':{'IDEVersion':'2024.14.4.268'},'name':NAME,'resources':res,'resourceType':'GMProject','resourceVersion':'2.0','RoomOrderNodes':[{'roomId':{'name':n,'path':f'rooms/{n}/{n}.yy'}} for n,_ in RO],'templateType':'game',
 'TextureGroups':[{'$GMTextureGroup':'','%Name':'Default','autocrop':True,'border':2,'compressFormat':'bz2','customOptions':'','directory':'','groupParent':None,'isScaled':True,'loadType':'default','mipsToGenerate':0,'name':'Default','resourceType':'GMTextureGroup','resourceVersion':'2.0','targets':-1}]}
+shutil.copytree('/tmp/tm/opt/android',P+'/options/android')
 w(NAME+'.yyp',dump(yyp))
 json.dump(dict(objects=objmeta,rooms=RO),open(B+'/meta.json','w'))
 print(len(res),'resources')

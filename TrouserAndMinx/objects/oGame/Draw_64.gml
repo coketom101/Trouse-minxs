@@ -11,10 +11,22 @@ _x += tm_counter(_x, sHeart, 1, string(hearts));
 _x += tm_counter(_x, sStar, 1, string(stars));
 if (gems_total > 0) _x += tm_counter(_x, sGem, 1, string(gems) + "/" + string(gems_total));
 if (level.magic > 0) _x += tm_counter(_x, sMagic, 0.62, string(level.magic - instance_number(oMagic)));
+if (keys > 0) _x += tm_counter(_x, sKey, 0.9, string(keys));
 _x += tm_counter(_x, sClock, 1, tm_time(time));
 
+if (state == "build") {
+    tm_draw_build();
+    tm_draw_message();
+    exit;
+}
 if (state == "play") {
     tm_draw_pads();
+    if (tm_kit_count(level.kit) > 0) {
+        if (tm_button(1026, 18, 150, 54, "Build", tm_kit_count(kit_left) > 0 ? _orange : make_colour_rgb(120, 125, 150))) {
+            tm_build_open();
+            exit;
+        }
+    }
     if (tm_button(1192, 18, 66, 54, "II", _violet)) state = "paused";
     tm_draw_message();
     exit;

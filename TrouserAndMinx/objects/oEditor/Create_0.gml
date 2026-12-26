@@ -3,14 +3,18 @@ depth = 100;
 level = global.level;
 global.play_mode = "mine";
 
-tools = ["G", "H", "B", "S", "T", "*", "L", "M", "E", "K", "Y", "W", "V", "R", "C", "P", "X", "b", "g", "r", "f", "a", "."];
-tool_names = ["Ground", "Thin platform: jump up through it", "Blue block: Minx can drag it", "Spikes: ouch!",
-    "Spring: boing!", "Star: gives 3 stars to throw", "Heart: one extra try", "Gem: collect them all",
-    "Slime: jump on it or throw a star", "Prickle: only stars can stop it", "Bee: bounce on it or dash through",
-    "Moving platform: side to side", "Moving platform: up and down", "Cracked block: falls when you stand on it", "Checkpoint: come back here if you get hurt",
-    "Start: where Trouser begins", "Exit: reach this to win", "Bush", "Grass", "Rock", "Fence", "Arrow sign",
-    "Rubber: rub things out (or use the right mouse button)"];
-tool = 0;
+// the toolbox has tabs, so the buttons can be big enough for fingers
+tabs = ["Land", "Machines", "Treasure", "Baddies", "Places", "Scenery"];
+tab_tools = [
+    ["G", "H", "B", "R", "S"],
+    ["T", "W", "V", "O", "Z", "D"],
+    ["*", "L", "M", "Q", "N"],
+    ["E", "K", "Y"],
+    ["P", "C", "X"],
+    ["b", "g", "r", "f", "a"]
+];
+tab = 0;
+tool = "G";                             // the letter we are drawing with
 
 top = 72;                               // the grid sits under the top bar
 size = 37;                              // how big one square looks in the builder
@@ -18,7 +22,7 @@ grid_h = size * LEVEL_ROWS;
 scroll = 0;                             // how far along the level we are looking, in squares
 seen = VIEW_W / size;                   // how many squares fit across the screen
 
-panel = "";                             // "", "rules", "share", "name" or "leave"
+panel = "";                             // "", "rules", "kit", "share", "name" or "leave"
 painting = false;
 last_c = 0;
 last_r = 0;
