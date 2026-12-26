@@ -2,10 +2,10 @@
   "$GMSprite": "",
   "%Name": "sFlagBlue",
   "bboxMode": 2,
-  "bbox_bottom": 95,
-  "bbox_left": 10,
-  "bbox_right": 61,
-  "bbox_top": 10,
+  "bbox_bottom": 191,
+  "bbox_left": 20,
+  "bbox_right": 123,
+  "bbox_top": 20,
   "collisionKind": 1,
   "collisionTolerance": 0,
   "DynamicTexturePage": false,
@@ -29,7 +29,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 96,
+  "height": 192,
   "HTile": false,
   "layers": [
     {
@@ -154,8 +154,8 @@
     ],
     "visibleRange": null,
     "volume": 1.0,
-    "xorigin": 36,
-    "yorigin": 96
+    "xorigin": 72,
+    "yorigin": 192
   },
   "swatchColours": null,
   "swfPrecision": 0.5,
@@ -165,7 +165,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 72,
+  "width": 144,
   "name": "sFlagBlue",
   "parent": {
     "name": "Level pieces",

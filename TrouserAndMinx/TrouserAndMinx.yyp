@@ -164,6 +164,12 @@
     },
     {
       "id": {
+        "name": "sBee",
+        "path": "sprites/sBee/sBee.yy"
+      }
+    },
+    {
+      "id": {
         "name": "sBlock",
         "path": "sprites/sBlock/sBlock.yy"
       }
@@ -172,6 +178,24 @@
       "id": {
         "name": "sBush",
         "path": "sprites/sBush/sBush.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sButton",
+        "path": "sprites/sButton/sButton.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sClock",
+        "path": "sprites/sClock/sClock.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sCrumble",
+        "path": "sprites/sCrumble/sCrumble.yy"
       }
     },
     {
@@ -242,8 +266,26 @@
     },
     {
       "id": {
+        "name": "sHillsMid",
+        "path": "sprites/sHillsMid/sHillsMid.yy"
+      }
+    },
+    {
+      "id": {
         "name": "sHillsNear",
         "path": "sprites/sHillsNear/sHillsNear.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sLock",
+        "path": "sprites/sLock/sLock.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sLogo",
+        "path": "sprites/sLogo/sLogo.yy"
       }
     },
     {
@@ -260,8 +302,32 @@
     },
     {
       "id": {
+        "name": "sMist",
+        "path": "sprites/sMist/sMist.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sMover",
+        "path": "sprites/sMover/sMover.yy"
+      }
+    },
+    {
+      "id": {
         "name": "sPad",
         "path": "sprites/sPad/sPad.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sPanel",
+        "path": "sprites/sPanel/sPanel.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sPill",
+        "path": "sprites/sPill/sPill.yy"
       }
     },
     {
@@ -286,6 +352,12 @@
       "id": {
         "name": "sRubber",
         "path": "sprites/sRubber/sRubber.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sShadow",
+        "path": "sprites/sShadow/sShadow.yy"
       }
     },
     {
@@ -356,6 +428,12 @@
     },
     {
       "id": {
+        "name": "sTrouserDash",
+        "path": "sprites/sTrouserDash/sTrouserDash.yy"
+      }
+    },
+    {
+      "id": {
         "name": "sTrouserIdle",
         "path": "sprites/sTrouserIdle/sTrouserIdle.yy"
       }
@@ -368,6 +446,18 @@
     },
     {
       "id": {
+        "name": "sTrouserSlide",
+        "path": "sprites/sTrouserSlide/sTrouserSlide.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sVignette",
+        "path": "sprites/sVignette/sVignette.yy"
+      }
+    },
+    {
+      "id": {
         "name": "musTheme",
         "path": "sounds/musTheme/musTheme.yy"
       }
@@ -376,6 +466,18 @@
       "id": {
         "name": "sndClick",
         "path": "sounds/sndClick/sndClick.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndCrumble",
+        "path": "sounds/sndCrumble/sndCrumble.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndDash",
+        "path": "sounds/sndDash/sndDash.yy"
       }
     },
     {
@@ -430,6 +532,12 @@
       "id": {
         "name": "sndSpring",
         "path": "sounds/sndSpring/sndSpring.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndStarUp",
+        "path": "sounds/sndStarUp/sndStarUp.yy"
       }
     },
     {
@@ -640,6 +748,24 @@
       "id": {
         "name": "oPrickle",
         "path": "objects/oPrickle/oPrickle.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oBee",
+        "path": "objects/oBee/oBee.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oMover",
+        "path": "objects/oMover/oMover.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oCrumble",
+        "path": "objects/oCrumble/oCrumble.yy"
       }
     },
     {

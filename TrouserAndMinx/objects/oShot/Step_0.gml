@@ -1,9 +1,11 @@
-if (oGame.state != "play") exit;
+if (!tm_playing()) exit;
 x += hsp;
 image_angle -= sign(hsp) * 18;
 var _hit = instance_place(x, y, oEnemy);
 if (_hit != noone) {
     with (_hit) event_user(0);
+    oGame.freeze = 3;
+    oGame.shake = 4;
     tm_sound(sndStomp);
     instance_destroy();
     exit;

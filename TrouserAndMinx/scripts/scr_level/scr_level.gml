@@ -5,7 +5,7 @@ function tm_level_blank(_name) {
     var _lv = {
         title : _name, theme : 0, magic : 0, stars : 10,
         run_speed : 6, jump_power : 18, pull_down : 0.8,
-        beaten : false, cols : 60, rows : LEVEL_ROWS, grid : []
+        beaten : false, tip : "", cols : 60, rows : LEVEL_ROWS, grid : []
     };
     for (var _r = 0; _r < LEVEL_ROWS; _r++) {
         var _line = array_create(60, ".");
@@ -20,10 +20,11 @@ function tm_level_blank(_name) {
 }
 
 /// Build a level from rows of text, like the ones in scr_story_levels.
-function tm_level_from_rows(_name, _theme, _magic, _rows) {
+function tm_level_from_rows(_name, _theme, _magic, _rows, _tip = "") {
     var _lv = tm_level_blank(_name);
     _lv.theme = _theme;
     _lv.magic = _magic;
+    _lv.tip = _tip;
     _lv.cols = string_length(_rows[0]);
     _lv.rows = array_length(_rows);
     _lv.grid = [];
@@ -56,6 +57,8 @@ function tm_ground_frame(_lv, _c, _r) {
     if (!tm_is_ground(_lv, _c + 1, _r)) _f += 2;
     if (!tm_is_ground(_lv, _c, _r + 1)) _f += 4;
     if (!tm_is_ground(_lv, _c - 1, _r)) _f += 8;
+    // there are two sets of ground pictures; mix them so the land does not look copied and pasted
+    if ((_c * 7 + _r * 5) mod 3 == 0) _f += 16;
     return _f;
 }
 
@@ -91,6 +94,10 @@ function tm_letter_sprite(_ch) {
         case "M": return sGem;
         case "E": return sSlime;
         case "K": return sPrickle;
+        case "Y": return sBee;
+        case "W": return sMover;
+        case "V": return sMover;
+        case "R": return sCrumble;
         case "C": return sFlagBlue;
         case "P": return sTrouserIdle;
         case "X": return sFlagExit;
@@ -111,14 +118,15 @@ function tm_draw_cell(_lv, _c, _r, _x, _y, _tint) {
     var _frame = 0;
     if (_ch == "G") _frame = tm_ground_frame(_lv, _c, _r);
     if (_ch == "H") _frame = tm_thin_frame(_lv, _c, _r);
+    if (_ch == "V") _frame = 1;
     if (_ch == "S") _spr = tm_spike_sprite(_lv, _c, _r);
     if (!(_ch == "G" || _ch == "H" || _ch == "S" || ord(_ch) >= 97)) _tint = c_white;
-    draw_sprite_ext(_spr, _frame, _x + sprite_get_xoffset(_spr) - tm_pad_x(_spr), _y + sprite_get_yoffset(_spr) - tm_pad_y(_spr), 1, 1, 0, _tint, 1);
+    tm_sprite(_spr, _frame, _x + tm_origin_x(_spr) - tm_pad_x(_spr), _y + tm_origin_y(_spr) - tm_pad_y(_spr), 1, 1, 0, _tint, 1);
 }
 
 // Some pictures are bigger than one square. These keep them centred and standing on the floor.
-function tm_pad_x(_spr) { return (sprite_get_width(_spr) - CELL) / 2; }
-function tm_pad_y(_spr) { return sprite_get_height(_spr) - CELL; }
+function tm_pad_x(_spr) { return (tm_wide(_spr) - CELL) / 2; }
+function tm_pad_y(_spr) { return tm_tall(_spr) - CELL; }
 
 /// Turn a letter into a real object in the play room.
 function tm_spawn(_lv, _c, _r) {
@@ -131,29 +139,37 @@ function tm_spawn(_lv, _c, _r) {
     var _i = noone;
     switch (_ch) {
         case "G":
-            _i = instance_create_depth(_x, _y, 200, oGround);
+            _i = tm_make(_x, _y, 200, oGround);
             _i.image_index = tm_ground_frame(_lv, _c, _r);
             break;
         case "H":
-            _i = instance_create_depth(_x, _y, 200, oThin);
+            _i = tm_make(_x, _y, 200, oThin);
             _i.image_index = tm_thin_frame(_lv, _c, _r);
             break;
         case "S":
-            _i = instance_create_depth(_x, _y, 210, oSpike);
+            _i = tm_make(_x, _y, 210, oSpike);
             _i.sprite_index = tm_spike_sprite(_lv, _c, _r);
             break;
-        case "B": _i = instance_create_depth(_x, _y, 150, oBlock); break;
-        case "T": _i = instance_create_depth(_mid, _floor, 110, oSpring); break;
-        case "*": _i = instance_create_depth(_mid, _y + CELL / 2, 100, oStar); break;
-        case "L": _i = instance_create_depth(_mid, _y + CELL / 2, 100, oHeart); break;
-        case "M": _i = instance_create_depth(_mid, _y + CELL / 2, 100, oGem); break;
-        case "E": _i = instance_create_depth(_mid, _floor, 50, oSlime); break;
-        case "K": _i = instance_create_depth(_mid, _floor, 50, oPrickle); break;
-        case "C": _i = instance_create_depth(_mid, _floor, 120, oCheckpoint); break;
-        case "X": _i = instance_create_depth(_mid, _floor, 120, oExit); break;
-        case "P": _i = instance_create_depth(_mid, _floor, 0, oTrouser); break;
+        case "B": _i = tm_make(_x, _y, 150, oBlock); break;
+        case "T": _i = tm_make(_mid, _floor, 110, oSpring); break;
+        case "*": _i = tm_make(_mid, _y + CELL / 2, 100, oStar); break;
+        case "L": _i = tm_make(_mid, _y + CELL / 2, 100, oHeart); break;
+        case "M": _i = tm_make(_mid, _y + CELL / 2, 100, oGem); break;
+        case "E": _i = tm_make(_mid, _floor, 50, oSlime); break;
+        case "K": _i = tm_make(_mid, _floor, 50, oPrickle); break;
+        case "Y": _i = tm_make(_mid, _floor - 8, 50, oBee); break;
+        case "R": _i = tm_make(_x, _y, 150, oCrumble); break;
+        case "W": _i = tm_make(_mid, _y, 140, oMover); break;
+        case "V":
+            _i = tm_make(_mid, _y, 140, oMover);
+            _i.upright = true;
+            _i.image_index = 1;
+            break;
+        case "C": _i = tm_make(_mid, _floor, 120, oCheckpoint); break;
+        case "X": _i = tm_make(_mid, _floor, 120, oExit); break;
+        case "P": _i = tm_make(_mid, _floor, 0, oTrouser); break;
         default:
-            _i = instance_create_depth(_mid, _floor, 300, oScenery);
+            _i = tm_make(_mid, _floor, 300, oScenery);
             _i.sprite_index = tm_letter_sprite(_ch);
             break;
     }

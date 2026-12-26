@@ -1,4 +1,4 @@
-if (oGame.state != "play") exit;
+if (!tm_playing()) exit;
 anim += 0.1;
 if (tm_on_floor()) {
     vsp = 0;

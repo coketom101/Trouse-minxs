@@ -2,9 +2,9 @@
   "$GMSprite": "",
   "%Name": "sFont",
   "bboxMode": 2,
-  "bbox_bottom": 335,
+  "bbox_bottom": 671,
   "bbox_left": 0,
-  "bbox_right": 767,
+  "bbox_right": 1535,
   "bbox_top": 0,
   "collisionKind": 1,
   "collisionTolerance": 0,
@@ -22,7 +22,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 336,
+  "height": 672,
   "HTile": false,
   "layers": [
     {
@@ -136,7 +136,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 768,
+  "width": 1536,
   "name": "sFont",
   "parent": {
     "name": "Screen",

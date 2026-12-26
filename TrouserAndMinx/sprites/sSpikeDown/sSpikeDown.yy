@@ -2,9 +2,9 @@
   "$GMSprite": "",
   "%Name": "sSpikeDown",
   "bboxMode": 2,
-  "bbox_bottom": 33,
-  "bbox_left": 8,
-  "bbox_right": 55,
+  "bbox_bottom": 67,
+  "bbox_left": 16,
+  "bbox_right": 111,
   "bbox_top": 0,
   "collisionKind": 1,
   "collisionTolerance": 0,
@@ -22,7 +22,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 64,
+  "height": 128,
   "HTile": false,
   "layers": [
     {
@@ -136,7 +136,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 64,
+  "width": 128,
   "name": "sSpikeDown",
   "parent": {
     "name": "Level pieces",

@@ -1,4 +1,5 @@
 tm_backdrop(1, scroll);
+tm_vignette();
 var _ink = make_colour_rgb(43, 33, 64);
 var _teal = make_colour_rgb(20, 170, 165);
 var _orange = make_colour_rgb(255, 122, 66);
@@ -6,62 +7,82 @@ var _violet = make_colour_rgb(126, 87, 232);
 var _grey = make_colour_rgb(120, 125, 150);
 
 if (global.play_mode == "story") {
-    tm_text_bold(640, 50, "Pick a level", 1.2, c_white, 1);
+    tm_text_bold(640, 22, "Pick a level", 1.1, c_white, 1);
     var _total = array_length(global.story);
     for (var _i = 0; _i < _total; _i++) {
-        var _x = 150 + (_i mod 3) * 340;
-        var _y = 180 + (_i div 3) * 170;
+        var _x = 60 + (_i mod 4) * 295;
+        var _y = 104 + (_i div 4) * 176;
         var _open = _i <= global.unlocked;
-        if (tm_button(_x, _y, 300, 110, string(_i + 1) + ". " + global.story[_i].title, _open ? _teal : _grey)) {
+        var _lv = global.story[_i];
+        var _over = _open && tm_mouse_in(_x, _y, 275, 162) && !global.touch_on;
+        tm_box(_x, _y, 275, 162, _over ? make_colour_rgb(255, 236, 190) : c_white);
+        tm_level_picture(_lv, _x + 10, _y + 10, 255, 96);
+        if (!_open) {
+            draw_set_alpha(0.6);
+            draw_set_colour(make_colour_rgb(28, 18, 56));
+            draw_rectangle(_x + 10, _y + 10, _x + 264, _y + 105, false);
+            draw_set_alpha(1);
+            draw_set_colour(c_white);
+            tm_sprite(sLock, 0, _x + 137, _y + 58, 1, 1, 0, c_white, 1);
+        }
+        tm_text(_x + 16, _y + 114, string(_i + 1), 0.68, _open ? _orange : _grey, 0);
+        var _in = _i >= 9 ? 62 : 44;
+        tm_text(_x + _in, _y + 119, _lv.title, min(0.46, (184 - _in) / tm_text_width(_lv.title, 1)), _ink, 0);
+        if (_open) tm_star_row(_x + 227, _y + 133, global.best_stars[_i], 0.56);
+        if (global.click && tm_mouse_in(_x, _y, 275, 162)) {
+            global.click = false;
+            tm_sound(sndClick);
             if (_open) {
                 global.story_num = _i;
-                global.level = global.story[_i];
-                room_goto(rmPlay);
+                global.level = _lv;
+                tm_go(rmPlay);
             } else {
                 tm_say("Finish the level before this one first!");
             }
         }
     }
 } else {
-    tm_text_bold(640, 50, "My levels", 1.2, c_white, 1);
+    tm_text_bold(640, 28, "My levels", 1.1, c_white, 1);
     for (var _i = 0; _i < MY_SLOTS; _i++) {
         var _x = 60 + (_i mod 4) * 295;
-        var _y = 160 + (_i div 4) * 220;
+        var _y = 120 + (_i div 4) * 245;
         var _lv = mine[_i];
-        tm_box(_x, _y, 275, 195, make_colour_rgb(255, 250, 240), _ink);
+        tm_box(_x, _y, 275, 220, c_white);
         if (is_undefined(_lv)) {
-            tm_text(_x + 137, _y + 30, "Empty", 0.6, _grey, 1);
-            if (tm_button(_x + 40, _y + 100, 195, 60, "New", _orange)) {
+            tm_text(_x + 137, _y + 40, "Empty", 0.6, _grey, 1);
+            if (tm_button(_x + 40, _y + 110, 195, 60, "New", _orange)) {
                 global.edit_slot = _i;
                 global.level = tm_level_blank("My level " + string(_i + 1));
-                room_goto(rmEditor);
+                tm_go(rmEditor);
             }
         } else {
-            tm_text(_x + 137, _y + 18, _lv.title, min(0.55, 240 / max(1, tm_text_width(_lv.title, 1))), _ink, 1);
-            if (_lv.beaten) tm_text(_x + 137, _y + 58, "You beat it!", 0.4, _teal, 1);
+            tm_level_picture(_lv, _x + 10, _y + 10, 255, 112);
+            tm_text(_x + (_lv.beaten ? 122 : 137), _y + 126, _lv.title, min(0.45, 200 / max(1, tm_text_width(_lv.title, 1))), _ink, 1);
+            if (_lv.beaten) tm_sprite(sStar, 0, _x + 246, _y + 138, 0.75, 0.75, 0, c_white, 1);   // finished!
             if (wipe == _i) {
-                tm_text(_x + 137, _y + 84, "Delete for ever?", 0.4, _ink, 1);
-                if (tm_button(_x + 18, _y + 125, 110, 50, "Yes", make_colour_rgb(225, 60, 80))) {
+                tm_pill(_x + 30, _y + 44, 215, 44);
+                tm_text(_x + 137, _y + 53, "Delete for ever?", 0.45, c_white, 1);
+                if (tm_button(_x + 18, _y + 158, 110, 50, "Yes", make_colour_rgb(225, 60, 80))) {
                     file_delete(tm_slot_file(_i));
                     mine[_i] = undefined;
                     wipe = -1;
                 }
-                if (tm_button(_x + 145, _y + 125, 110, 50, "No", _teal)) wipe = -1;
+                if (tm_button(_x + 145, _y + 158, 110, 50, "No", _teal)) wipe = -1;
             } else {
-                if (tm_button(_x + 14, _y + 125, 80, 50, "Play", _teal)) {
+                if (tm_button(_x + 14, _y + 158, 80, 50, "Play", _teal)) {
                     global.edit_slot = _i;
                     global.level = _lv;
-                    room_goto(rmPlay);
+                    tm_go(rmPlay);
                 }
-                if (tm_button(_x + 101, _y + 125, 80, 50, "Edit", _orange)) {
+                if (tm_button(_x + 101, _y + 158, 80, 50, "Edit", _orange)) {
                     global.edit_slot = _i;
                     global.level = _lv;
-                    room_goto(rmEditor);
+                    tm_go(rmEditor);
                 }
-                if (tm_button(_x + 188, _y + 125, 72, 50, "Bin", _grey)) wipe = _i;
+                if (tm_button(_x + 188, _y + 158, 72, 50, "Bin", _grey)) wipe = _i;
             }
         }
     }
 }
-if (tm_button(40, 630, 180, 64, "Back", _violet)) room_goto(rmTitle);
+if (tm_button(60, 640, 180, 58, "Back", _violet)) tm_go(rmTitle);
 tm_draw_message();

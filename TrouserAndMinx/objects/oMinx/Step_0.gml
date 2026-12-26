@@ -25,7 +25,7 @@ if (drawing && instance_number(oMagic) < oGame.level.magic) {
     if (collision_rectangle(_x, _y, _x2, _y2, oSolid, false, true) == noone
     &&  collision_rectangle(_x, _y, _x2, _y2, oThin, false, true) == noone
     &&  collision_rectangle(_x, _y, _x2, _y2, oTrouser, false, true) == noone) {
-        instance_create_depth(_x, _y, 140, oMagic);
+        tm_make(_x, _y, 140, oMagic);
         tm_sound(sndMagic);
     }
 }

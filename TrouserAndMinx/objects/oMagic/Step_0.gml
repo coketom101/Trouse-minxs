@@ -1,4 +1,4 @@
-if (oGame.state != "play") exit;
+if (!tm_playing()) exit;
 time_left -= 1;
 image_alpha = (time_left < 70 && (time_left div 6) mod 2 == 0) ? 0.35 : 1;
 if (time_left <= 0) {

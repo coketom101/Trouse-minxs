@@ -34,7 +34,7 @@ function tm_move_y(_pixels) {
 /// Throw out a few coloured sparks.
 function tm_puff(_x, _y, _colour, _count) {
     repeat (_count) {
-        var _p = instance_create_depth(_x, _y, -50, oPuff);
+        var _p = tm_make(_x, _y, -50, oPuff);
         _p.image_blend = _colour;
     }
 }

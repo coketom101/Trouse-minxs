@@ -2,10 +2,10 @@
   "$GMSprite": "",
   "%Name": "sSpikeLeft",
   "bboxMode": 2,
-  "bbox_bottom": 55,
-  "bbox_left": 30,
-  "bbox_right": 63,
-  "bbox_top": 8,
+  "bbox_bottom": 111,
+  "bbox_left": 60,
+  "bbox_right": 127,
+  "bbox_top": 16,
   "collisionKind": 1,
   "collisionTolerance": 0,
   "DynamicTexturePage": false,
@@ -22,7 +22,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 64,
+  "height": 128,
   "HTile": false,
   "layers": [
     {
@@ -136,7 +136,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 64,
+  "width": 128,
   "name": "sSpikeLeft",
   "parent": {
     "name": "Level pieces",

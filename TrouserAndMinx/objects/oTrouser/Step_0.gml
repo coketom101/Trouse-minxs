@@ -1,40 +1,111 @@
-if (oGame.state != "play") exit;
+for (var _i = array_length(trail) - 1; _i >= 0; _i--) {
+    trail[_i].fade -= 0.08;
+    if (trail[_i].fade <= 0) array_delete(trail, _i, 1);
+}
+if (!tm_playing()) {
+    // remember a jump pressed during the tiny stop when something is hit
+    if (oGame.freeze > 0 && tm_key_jump_pressed()) jump_wait = JUMP_BUFFER;
+    exit;
+}
 var _rules = oGame.level;
 
 // ---- 1. WHAT IS THE PLAYER PRESSING? ----
 var _left  = tm_key_left();
 var _right = tm_key_right();
+var _side  = _right - _left;       // -1, 0 or 1
 var _jump_now  = tm_key_jump_pressed();
 var _jump_held = tm_key_jump();
 var _throw = tm_key_throw_pressed();
+var _dash_now = tm_key_dash_pressed();
 
 // ---- 2. RUNNING ----
-var _want = (_right - _left) * _rules.run_speed;
-hsp += clamp(_want - hsp, -0.9, 0.9);
-if (_want != 0) face = sign(_want);
+if (steer_lock > 0) {
+    steer_lock -= 1;
+} else {
+    hsp += clamp(_side * _rules.run_speed - hsp, -0.9, 0.9);
+    if (_side != 0) face = _side;
+}
 
 // ---- 3. JUMPING AND FALLING ----
 var _floor = vsp >= 0 && tm_on_floor();
-if (_floor) coyote = COYOTE_FRAMES; else coyote -= 1;
+if (_floor) {
+    coyote = COYOTE_FRAMES;
+    can_dash = true;
+} else {
+    coyote -= 1;
+}
 if (_jump_now) jump_wait = JUMP_BUFFER; else jump_wait -= 1;
 
-vsp = min(vsp + _rules.pull_down, MAX_FALL);
+wall = 0;
+if (!_floor) {
+    if (place_meeting(x + 4, y, oSolid)) wall = 1;
+    else if (place_meeting(x - 4, y, oSolid)) wall = -1;
+}
+
+// hang in the air for a moment at the top of a jump
+var _pull = _rules.pull_down;
+if (_jump_held && !_floor && abs(vsp) < FLOAT_SPEED) _pull *= 0.5;
+vsp = min(vsp + _pull, MAX_FALL);
+
+// push against a wall to slide down it slowly
+sliding = wall != 0 && _side == wall && vsp > SLIDE_SPEED;
+if (sliding) {
+    vsp = SLIDE_SPEED;
+    if (irandom_range(0, 5) == 0) tm_puff(x + wall * 16, y - 6, make_colour_rgb(255, 240, 215), 1);
+}
+
 if (jump_wait > 0 && coyote > 0) {
     vsp = -_rules.jump_power;
+    hsp = clamp(hsp, -_rules.run_speed, _rules.run_speed);
+    dash_t = 0;
     jump_wait = 0;
     coyote = 0;
     springing = false;
     squash = 1.25;
+    tm_puff(x, y - 4, make_colour_rgb(255, 240, 215), 4);
+    tm_sound(sndJump);
+} else if (jump_wait > 0 && wall != 0) {
+    // wall jump: up and away
+    vsp = -_rules.jump_power * 0.9;
+    hsp = -wall * WALL_KICK;
+    face = -wall;
+    steer_lock = WALL_LOCK;
+    dash_t = 0;
+    jump_wait = 0;
+    springing = false;
+    squash = 1.25;
+    tm_puff(x + wall * 16, y - 20, make_colour_rgb(255, 240, 215), 8);
     tm_sound(sndJump);
 }
 // let go of jump early for a smaller hop
 if (vsp < -6 && !_jump_held && !springing) vsp = -6;
 
+// ---- DASH ----
+if (dash_rest > 0) dash_rest -= 1;
+if (_dash_now && can_dash && dash_rest <= 0) {
+    if (_side != 0) face = _side;
+    dash_t = DASH_FRAMES;
+    dash_rest = DASH_REST;
+    can_dash = false;
+    steer_lock = 0;
+    squash = 0.85;
+    oGame.shake = max(oGame.shake, 3);
+    tm_sound(sndDash);
+}
+if (dash_t > 0) {
+    dash_t -= 1;
+    vsp = 0;
+    part_y = 0;
+    springing = false;
+    hsp = face * (dash_t > 0 ? DASH_SPEED : _rules.run_speed);
+    if (dash_t mod 3 == 0) array_push(trail, { x : x, y : y, face : face, fade : 1 });
+}
+
 // ---- 4. MOVE, STOPPING AT WALLS ----
 part_x += hsp;
 var _mx = round(part_x);
 part_x -= _mx;
-if (!tm_move_x(_mx)) { hsp = 0; part_x = 0; }
+if (!tm_move_x(_mx)) { hsp = 0; part_x = 0; dash_t = 0; }
 
 part_y += vsp;
 var _my = round(part_y);
@@ -46,7 +117,7 @@ x = clamp(x, 18, oGame.level_w - 18);
 if (_throw) {
     if (oGame.stars > 0) {
         oGame.stars -= 1;
-        var _s = instance_create_depth(x + face * 20, y - 32, -10, oShot);
+        var _s = tm_make(x + face * 20, y - 32, -10, oShot);
         _s.hsp = face * SHOT_SPEED;
         throw_t = 12;
         tm_sound(sndThrow);
@@ -85,55 +156,81 @@ if (_hit != noone && !_hit.on) {
 }
 
 if (place_meeting(x, y, oExit)) {
-    oGame.state = "won";
-    tm_sound(sndWin);
     tm_puff(x, y - 40, c_yellow, 40);
-    if (global.play_mode == "story") {
-        global.unlocked = max(global.unlocked, min(global.story_num + 1, array_length(global.story) - 1));
-        tm_save_settings();
-    } else {
-        oGame.level.beaten = true;
-        tm_slot_save(global.edit_slot, oGame.level);
-    }
+    with (oGame) event_user(1);
     exit;
 }
 
 // ---- 7. OUCH! ----
 if (safe_time > 0) safe_time -= 1;
-var _hurt = y > oGame.level_h + 140;
-if (place_meeting(x, y, oSpike)) _hurt = true;
+var _bumped = false;
 _hit = instance_place(x, y, oEnemy);
-if (_hit != noone && safe_time <= 0) {
-    // landing on top of a slime squashes it, but prickles are far too spiky
-    if (vsp > 1 && y < _hit.y - 14 && _hit.object_index == oSlime) {
+if (_hit != noone) {
+    var _spiky = _hit.object_index == oPrickle;
+    if (dash_t > 0 && !_spiky) {
+        // straight through!
         with (_hit) event_user(0);
-        vsp = -12;
-        springing = true;
+        oGame.freeze = 4;
+        oGame.shake = 7;
+        can_dash = true;
         tm_sound(sndStomp);
-    } else {
-        _hurt = true;
+    } else if (vsp > 1 && y < _hit.y - 14 && !_spiky) {
+        // landing on top squashes slimes and bees, but prickles are far too spiky
+        with (_hit) event_user(0);
+        vsp = _jump_held ? -17 : -12;
+        springing = true;
+        can_dash = true;
+        squash = 1.25;
+        oGame.freeze = 4;
+        oGame.shake = 5;
+        tm_sound(sndStomp);
+    } else if (safe_time <= 0) {
+        _bumped = true;
     }
 }
-if (_hurt) {
+var _lost = y > oGame.level_h + 140 || place_meeting(x, y, oSpike);
+
+if (_bumped || _lost) {
     oGame.hearts -= 1;
+    oGame.hurts += 1;
+    oGame.shake = 12;
     tm_sound(sndHurt);
     tm_puff(x, y - 30, c_red, 16);
+    safe_time = 90;
+    dash_t = 0;
+    springing = false;
+}
+if (_lost) {
+    // spikes and falling send us back to the last blue flag
+    global.fade = 0.8;
     x = spawn_x;
     y = spawn_y;
     hsp = 0;
     vsp = 0;
     part_x = 0;
     part_y = 0;
-    safe_time = 90;
+    trail = [];
     // put the blue blocks back, in case we are stuck
     with (oBlock) { x = home_x; y = home_y; held = false; }
-    if (oGame.hearts <= 0) oGame.state = "lost";
+} else if (_bumped) {
+    // enemies knock us back
+    var _away = x < _hit.x ? -1 : 1;
+    hsp = _away * 7;
+    vsp = -9;
+    face = -_away;
+    steer_lock = 16;
+    oGame.freeze = 6;
 }
+if ((_bumped || _lost) && oGame.hearts <= 0) oGame.state = "lost";
 
 // ---- 8. PICK THE RIGHT PICTURE ----
 var _down = tm_on_floor();
-if (_down && !was_on_floor) squash = 0.75;
+if (_down && !was_on_floor) {
+    squash = 0.75;
+    tm_puff(x, y - 4, make_colour_rgb(255, 240, 215), 5);
+}
 was_on_floor = _down;
 squash += (1 - squash) * 0.2;
 if (throw_t > 0) throw_t -= 1;
-run_t += abs(hsp) * 0.045;
+run_t += abs(hsp) * 0.06;
+if (_down && abs(hsp) > 5 && irandom_range(0, 9) == 0) tm_puff(x - face * 14, y - 4, make_colour_rgb(255, 240, 215), 1);

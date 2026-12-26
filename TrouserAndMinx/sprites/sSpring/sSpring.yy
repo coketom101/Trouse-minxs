@@ -2,10 +2,10 @@
   "$GMSprite": "",
   "%Name": "sSpring",
   "bboxMode": 2,
-  "bbox_bottom": 63,
-  "bbox_left": 6,
-  "bbox_right": 57,
-  "bbox_top": 34,
+  "bbox_bottom": 127,
+  "bbox_left": 12,
+  "bbox_right": 115,
+  "bbox_top": 68,
   "collisionKind": 1,
   "collisionTolerance": 0,
   "DynamicTexturePage": false,
@@ -29,7 +29,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 64,
+  "height": 128,
   "HTile": false,
   "layers": [
     {
@@ -154,8 +154,8 @@
     ],
     "visibleRange": null,
     "volume": 1.0,
-    "xorigin": 32,
-    "yorigin": 64
+    "xorigin": 64,
+    "yorigin": 128
   },
   "swatchColours": null,
   "swfPrecision": 0.5,
@@ -165,7 +165,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 64,
+  "width": 128,
   "name": "sSpring",
   "parent": {
     "name": "Level pieces",

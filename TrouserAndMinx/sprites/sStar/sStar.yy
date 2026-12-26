@@ -2,10 +2,10 @@
   "$GMSprite": "",
   "%Name": "sStar",
   "bboxMode": 2,
-  "bbox_bottom": 47,
-  "bbox_left": 8,
-  "bbox_right": 47,
-  "bbox_top": 8,
+  "bbox_bottom": 95,
+  "bbox_left": 16,
+  "bbox_right": 95,
+  "bbox_top": 16,
   "collisionKind": 1,
   "collisionTolerance": 0,
   "DynamicTexturePage": false,
@@ -22,7 +22,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 56,
+  "height": 112,
   "HTile": false,
   "layers": [
     {
@@ -125,8 +125,8 @@
     ],
     "visibleRange": null,
     "volume": 1.0,
-    "xorigin": 28,
-    "yorigin": 28
+    "xorigin": 56,
+    "yorigin": 56
   },
   "swatchColours": null,
   "swfPrecision": 0.5,
@@ -136,7 +136,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 56,
+  "width": 112,
   "name": "sStar",
   "parent": {
     "name": "Level pieces",

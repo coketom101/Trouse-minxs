@@ -2,9 +2,9 @@
   "$GMSprite": "",
   "%Name": "sPad",
   "bboxMode": 2,
-  "bbox_bottom": 147,
+  "bbox_bottom": 295,
   "bbox_left": 0,
-  "bbox_right": 147,
+  "bbox_right": 295,
   "bbox_top": 0,
   "collisionKind": 1,
   "collisionTolerance": 0,
@@ -39,11 +39,18 @@
       "name": "a48b7db4-7bda-5489-90e8-85b8f18ab33f",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
+    },
+    {
+      "$GMSpriteFrame": "",
+      "%Name": "99ff1c1c-7186-5cb6-8600-6a0c8d6e997f",
+      "name": "99ff1c1c-7186-5cb6-8600-6a0c8d6e997f",
+      "resourceType": "GMSpriteFrame",
+      "resourceVersion": "2.0"
     }
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 148,
+  "height": 296,
   "HTile": false,
   "layers": [
     {
@@ -80,7 +87,7 @@
     },
     "eventStubScript": null,
     "eventToFunction": {},
-    "length": 4.0,
+    "length": 5.0,
     "lockOrigin": false,
     "moments": {
       "$KeyframeStore<MomentsEventKeyframe>": "",
@@ -195,6 +202,28 @@
               "resourceType": "Keyframe<SpriteFrameKeyframe>",
               "resourceVersion": "2.0",
               "Stretch": false
+            },
+            {
+              "$Keyframe<SpriteFrameKeyframe>": "",
+              "Channels": {
+                "0": {
+                  "$SpriteFrameKeyframe": "",
+                  "Id": {
+                    "name": "99ff1c1c-7186-5cb6-8600-6a0c8d6e997f",
+                    "path": "sprites/sPad/sPad.yy"
+                  },
+                  "resourceType": "SpriteFrameKeyframe",
+                  "resourceVersion": "2.0"
+                }
+              },
+              "Disabled": false,
+              "id": "d1a9b159-54ef-5006-b3fa-e390d9b73365",
+              "IsCreationKey": false,
+              "Key": 4.0,
+              "Length": 1.0,
+              "resourceType": "Keyframe<SpriteFrameKeyframe>",
+              "resourceVersion": "2.0",
+              "Stretch": false
             }
           ],
           "resourceType": "KeyframeStore<SpriteFrameKeyframe>",
@@ -212,8 +241,8 @@
     ],
     "visibleRange": null,
     "volume": 1.0,
-    "xorigin": 74,
-    "yorigin": 74
+    "xorigin": 148,
+    "yorigin": 148
   },
   "swatchColours": null,
   "swfPrecision": 0.5,
@@ -223,7 +252,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 148,
+  "width": 296,
   "name": "sPad",
   "parent": {
     "name": "Screen",

@@ -1,4 +1,4 @@
-if (oGame.state != "play") exit;
+if (!tm_playing()) exit;
 
 if (held) {
     if (!global.hand_down) {

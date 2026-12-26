@@ -1,5 +1,6 @@
 var _ink = make_colour_rgb(43, 33, 64);
-var _paper = make_colour_rgb(255, 250, 240);
+var _paper = make_colour_rgb(72, 56, 118);
+var _bar = make_colour_rgb(36, 25, 68);
 var _teal = make_colour_rgb(20, 170, 165);
 var _orange = make_colour_rgb(255, 122, 66);
 var _violet = make_colour_rgb(126, 87, 232);
@@ -36,28 +37,28 @@ if (panel == "" && _my >= top && _my < top + grid_h) {
 }
 
 // ---- scroll arrows ----
-if (scroll > 0) draw_sprite_ext(sPad, 0, 34, 336, 0.42, 0.42, 0, c_white, 0.85);
-if (scroll < level.cols - seen) draw_sprite_ext(sPad, 1, VIEW_W - 34, 336, 0.42, 0.42, 0, c_white, 0.85);
+if (scroll > 0) tm_sprite(sPad, 0, 34, 336, 0.42, 0.42, 0, c_white, 0.85);
+if (scroll < level.cols - seen) tm_sprite(sPad, 1, VIEW_W - 34, 336, 0.42, 0.42, 0, c_white, 0.85);
 
 // ---- toolbox ----
-draw_set_colour(_ink);
-draw_rectangle(0, 600, VIEW_W, VIEW_H, false);
+draw_set_colour(_bar);
+draw_rectangle(0, 596, VIEW_W, VIEW_H, false);
 draw_rectangle(0, 0, VIEW_W, top, false);
 draw_set_colour(c_white);
 var _hint = tool_names[tool];
 var _count = array_length(tools);
 for (var _i = 0; _i < _count; _i++) {
-    var _x = 12 + _i * 66;
-    var _over = tm_mouse_in(_x, 646, 62, 62);
-    tm_box(_x, 646, 62, 62, _i == tool ? _orange : (_over ? c_white : _paper), _i == tool ? c_white : _ink);
+    var _x = 8 + _i * 55;
+    var _over = tm_mouse_in(_x, 648, 53, 60);
+    tm_box(_x, 648, 53, 60, _i == tool ? _orange : (_over ? make_colour_rgb(110, 88, 170) : _paper));
     var _spr = tm_letter_sprite(tools[_i]);
     if (_spr == -1) {
-        draw_sprite_ext(sRubber, 0, _x + 31, 677, 1, 1, 0, c_white, 1);
+        tm_sprite(sRubber, 0, _x + 26, 678, 1, 1, 0, c_white, 1);
     } else {
-        var _s = 44 / max(sprite_get_width(_spr), sprite_get_height(_spr));
-        var _f = _spr == sGround ? 15 : 0;
-        draw_sprite_ext(_spr, _f, _x + 31 + (sprite_get_xoffset(_spr) - sprite_get_width(_spr) / 2) * _s,
-            677 + (sprite_get_yoffset(_spr) - sprite_get_height(_spr) / 2) * _s, _s, _s, 0, c_white, 1);
+        var _s = 42 / max(tm_wide(_spr), tm_tall(_spr));
+        var _f = _spr == sGround ? 15 : (tools[_i] == "V" ? 1 : 0);
+        tm_sprite(_spr, _f, _x + 26 + (tm_origin_x(_spr) - tm_wide(_spr) / 2) * _s,
+            678 + (tm_origin_y(_spr) - tm_tall(_spr) / 2) * _s, _s, _s, 0, c_white, 1);
     }
     if (_over && panel == "") {
         _hint = tool_names[_i];
@@ -90,7 +91,7 @@ if (tm_button(860, 8, 230, 50, "Play it!", _orange)) {
     save();
     global.play_mode = "test";
     global.level = level;
-    room_goto(rmPlay);
+    tm_go(rmPlay);
 }
 if (tm_button(1110, 8, 160, 50, "Leave", _grey)) panel = "leave";
 if (_busy) global.click = _saved_click;
@@ -104,23 +105,23 @@ if (panel != "") {
     draw_set_colour(c_white);
 }
 if (panel == "name") {
-    tm_box(340, 90, 600, 240, _paper, _ink);
+    tm_box(340, 90, 600, 240, c_white);
     tm_text(640, 104, "Type a name", 0.6, _ink, 1);
     tm_text(640, 160, level.title + ((current_time div 400) mod 2 == 0 ? "_" : " "), 0.9, _violet, 1);
     if (tm_button(540, 240, 200, 64, "Done", _teal)) name_done();
 }
 if (panel == "leave") {
-    tm_box(340, 200, 600, 320, _paper, _ink);
+    tm_box(340, 200, 600, 320, c_white);
     tm_text(640, 225, changed ? "Save before you go?" : "Stop building?", 0.8, _ink, 1);
     if (tm_button(400, 310, 480, 70, changed ? "Save and leave" : "Leave", _teal)) {
         if (changed) save();
-        room_goto(rmLevels);
+        tm_go(rmLevels);
     }
     if (tm_button(400, 410, 230, 70, "Keep building", _orange)) panel = "";
-    if (changed && tm_button(650, 410, 230, 70, "Don't save", _grey)) room_goto(rmLevels);
+    if (changed && tm_button(650, 410, 230, 70, "Don't save", _grey)) tm_go(rmLevels);
 }
 if (panel == "share") {
-    tm_box(290, 170, 700, 380, _paper, _ink);
+    tm_box(290, 170, 700, 380, c_white);
     tm_text(640, 190, "Share your level", 0.9, _ink, 1);
     tm_text(640, 260, "Copy the code and send it to a friend.", 0.5, _ink, 1);
     tm_text(640, 290, "Paste a friend's code to play their level.", 0.5, _ink, 1);
@@ -148,7 +149,7 @@ if (panel == "share") {
 }
 if (panel == "rules") {
     // each rule shows the line of code it changes
-    tm_box(190, 84, 900, 540, _paper, _ink);
+    tm_box(190, 84, 900, 540, c_white);
     tm_text(640, 96, "Change the rules", 0.8, _ink, 1);
     var _names = ["Look", "Run speed", "Jump power", "Gravity", "Magic blocks", "Stars to throw", "Level length"];
     var _codes = [

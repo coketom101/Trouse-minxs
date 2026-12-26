@@ -2,10 +2,10 @@
   "$GMSprite": "",
   "%Name": "sTrouserAir",
   "bboxMode": 2,
-  "bbox_bottom": 87,
-  "bbox_left": 23,
-  "bbox_right": 56,
-  "bbox_top": 32,
+  "bbox_bottom": 195,
+  "bbox_left": 46,
+  "bbox_right": 113,
+  "bbox_top": 84,
   "collisionKind": 1,
   "collisionTolerance": 0,
   "DynamicTexturePage": false,
@@ -36,7 +36,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 88,
+  "height": 196,
   "HTile": false,
   "layers": [
     {
@@ -183,8 +183,8 @@
     ],
     "visibleRange": null,
     "volume": 1.0,
-    "xorigin": 40,
-    "yorigin": 88
+    "xorigin": 80,
+    "yorigin": 196
   },
   "swatchColours": null,
   "swfPrecision": 0.5,
@@ -194,7 +194,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 80,
+  "width": 160,
   "name": "sTrouserAir",
   "parent": {
     "name": "Trouser and Minx",

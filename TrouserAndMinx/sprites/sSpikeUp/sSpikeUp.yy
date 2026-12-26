@@ -2,10 +2,10 @@
   "$GMSprite": "",
   "%Name": "sSpikeUp",
   "bboxMode": 2,
-  "bbox_bottom": 63,
-  "bbox_left": 8,
-  "bbox_right": 55,
-  "bbox_top": 30,
+  "bbox_bottom": 127,
+  "bbox_left": 16,
+  "bbox_right": 111,
+  "bbox_top": 60,
   "collisionKind": 1,
   "collisionTolerance": 0,
   "DynamicTexturePage": false,
@@ -22,7 +22,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 64,
+  "height": 128,
   "HTile": false,
   "layers": [
     {
@@ -136,7 +136,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 64,
+  "width": 128,
   "name": "sSpikeUp",
   "parent": {
     "name": "Level pieces",

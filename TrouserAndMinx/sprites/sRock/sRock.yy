@@ -2,9 +2,9 @@
   "$GMSprite": "",
   "%Name": "sRock",
   "bboxMode": 2,
-  "bbox_bottom": 63,
+  "bbox_bottom": 127,
   "bbox_left": 0,
-  "bbox_right": 79,
+  "bbox_right": 159,
   "bbox_top": 0,
   "collisionKind": 1,
   "collisionTolerance": 0,
@@ -22,7 +22,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 64,
+  "height": 128,
   "HTile": false,
   "layers": [
     {
@@ -125,8 +125,8 @@
     ],
     "visibleRange": null,
     "volume": 1.0,
-    "xorigin": 40,
-    "yorigin": 64
+    "xorigin": 80,
+    "yorigin": 128
   },
   "swatchColours": null,
   "swfPrecision": 0.5,
@@ -136,7 +136,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 80,
+  "width": 160,
   "name": "sRock",
   "parent": {
     "name": "Scenery",

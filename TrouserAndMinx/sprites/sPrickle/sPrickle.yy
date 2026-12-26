@@ -2,10 +2,10 @@
   "$GMSprite": "",
   "%Name": "sPrickle",
   "bboxMode": 2,
-  "bbox_bottom": 53,
-  "bbox_left": 9,
-  "bbox_right": 54,
-  "bbox_top": 18,
+  "bbox_bottom": 107,
+  "bbox_left": 18,
+  "bbox_right": 109,
+  "bbox_top": 36,
   "collisionKind": 1,
   "collisionTolerance": 0,
   "DynamicTexturePage": false,
@@ -29,7 +29,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 56,
+  "height": 112,
   "HTile": false,
   "layers": [
     {
@@ -154,8 +154,8 @@
     ],
     "visibleRange": null,
     "volume": 1.0,
-    "xorigin": 32,
-    "yorigin": 54
+    "xorigin": 64,
+    "yorigin": 108
   },
   "swatchColours": null,
   "swfPrecision": 0.5,
@@ -165,7 +165,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 64,
+  "width": 128,
   "name": "sPrickle",
   "parent": {
     "name": "Enemies",

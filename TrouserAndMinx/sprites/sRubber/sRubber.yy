@@ -2,9 +2,9 @@
   "$GMSprite": "",
   "%Name": "sRubber",
   "bboxMode": 2,
-  "bbox_bottom": 47,
+  "bbox_bottom": 95,
   "bbox_left": 0,
-  "bbox_right": 47,
+  "bbox_right": 95,
   "bbox_top": 0,
   "collisionKind": 1,
   "collisionTolerance": 0,
@@ -22,7 +22,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 48,
+  "height": 96,
   "HTile": false,
   "layers": [
     {
@@ -125,8 +125,8 @@
     ],
     "visibleRange": null,
     "volume": 1.0,
-    "xorigin": 24,
-    "yorigin": 24
+    "xorigin": 48,
+    "yorigin": 48
   },
   "swatchColours": null,
   "swfPrecision": 0.5,
@@ -136,7 +136,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 48,
+  "width": 96,
   "name": "sRubber",
   "parent": {
     "name": "Screen",

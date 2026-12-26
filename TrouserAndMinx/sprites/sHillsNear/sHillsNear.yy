@@ -2,7 +2,7 @@
   "$GMSprite": "",
   "%Name": "sHillsNear",
   "bboxMode": 2,
-  "bbox_bottom": 319,
+  "bbox_bottom": 399,
   "bbox_left": 0,
   "bbox_right": 1279,
   "bbox_top": 0,
@@ -43,7 +43,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 320,
+  "height": 400,
   "HTile": false,
   "layers": [
     {

@@ -2,10 +2,10 @@
   "$GMSprite": "",
   "%Name": "sTrouserRun",
   "bboxMode": 2,
-  "bbox_bottom": 87,
-  "bbox_left": 23,
-  "bbox_right": 56,
-  "bbox_top": 32,
+  "bbox_bottom": 195,
+  "bbox_left": 46,
+  "bbox_right": 113,
+  "bbox_top": 84,
   "collisionKind": 1,
   "collisionTolerance": 0,
   "DynamicTexturePage": false,
@@ -53,11 +53,25 @@
       "name": "fc4adbe6-0225-5ebe-908b-e353c3c0fcd4",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
+    },
+    {
+      "$GMSpriteFrame": "",
+      "%Name": "ac8772ce-2d52-5cda-bddb-85e869e37ad9",
+      "name": "ac8772ce-2d52-5cda-bddb-85e869e37ad9",
+      "resourceType": "GMSpriteFrame",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMSpriteFrame": "",
+      "%Name": "3542fb44-afcd-579c-a944-1ecf8137b411",
+      "name": "3542fb44-afcd-579c-a944-1ecf8137b411",
+      "resourceType": "GMSpriteFrame",
+      "resourceVersion": "2.0"
     }
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 88,
+  "height": 196,
   "HTile": false,
   "layers": [
     {
@@ -94,7 +108,7 @@
     },
     "eventStubScript": null,
     "eventToFunction": {},
-    "length": 6.0,
+    "length": 8.0,
     "lockOrigin": false,
     "moments": {
       "$KeyframeStore<MomentsEventKeyframe>": "",
@@ -253,6 +267,50 @@
               "resourceType": "Keyframe<SpriteFrameKeyframe>",
               "resourceVersion": "2.0",
               "Stretch": false
+            },
+            {
+              "$Keyframe<SpriteFrameKeyframe>": "",
+              "Channels": {
+                "0": {
+                  "$SpriteFrameKeyframe": "",
+                  "Id": {
+                    "name": "ac8772ce-2d52-5cda-bddb-85e869e37ad9",
+                    "path": "sprites/sTrouserRun/sTrouserRun.yy"
+                  },
+                  "resourceType": "SpriteFrameKeyframe",
+                  "resourceVersion": "2.0"
+                }
+              },
+              "Disabled": false,
+              "id": "b9530cea-1d59-5c22-9f13-9fc8f89151ca",
+              "IsCreationKey": false,
+              "Key": 6.0,
+              "Length": 1.0,
+              "resourceType": "Keyframe<SpriteFrameKeyframe>",
+              "resourceVersion": "2.0",
+              "Stretch": false
+            },
+            {
+              "$Keyframe<SpriteFrameKeyframe>": "",
+              "Channels": {
+                "0": {
+                  "$SpriteFrameKeyframe": "",
+                  "Id": {
+                    "name": "3542fb44-afcd-579c-a944-1ecf8137b411",
+                    "path": "sprites/sTrouserRun/sTrouserRun.yy"
+                  },
+                  "resourceType": "SpriteFrameKeyframe",
+                  "resourceVersion": "2.0"
+                }
+              },
+              "Disabled": false,
+              "id": "6ae4304e-b991-5255-a208-479dfb0ada25",
+              "IsCreationKey": false,
+              "Key": 7.0,
+              "Length": 1.0,
+              "resourceType": "Keyframe<SpriteFrameKeyframe>",
+              "resourceVersion": "2.0",
+              "Stretch": false
             }
           ],
           "resourceType": "KeyframeStore<SpriteFrameKeyframe>",
@@ -270,8 +328,8 @@
     ],
     "visibleRange": null,
     "volume": 1.0,
-    "xorigin": 40,
-    "yorigin": 88
+    "xorigin": 80,
+    "yorigin": 196
   },
   "swatchColours": null,
   "swfPrecision": 0.5,
@@ -281,7 +339,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 80,
+  "width": 160,
   "name": "sTrouserRun",
   "parent": {
     "name": "Trouser and Minx",

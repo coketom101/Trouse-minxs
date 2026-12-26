@@ -3,10 +3,11 @@ depth = 100;
 level = global.level;
 global.play_mode = "mine";
 
-tools = ["G", "H", "B", "S", "T", "*", "L", "M", "E", "K", "C", "P", "X", "b", "g", "r", "f", "a", "."];
+tools = ["G", "H", "B", "S", "T", "*", "L", "M", "E", "K", "Y", "W", "V", "R", "C", "P", "X", "b", "g", "r", "f", "a", "."];
 tool_names = ["Ground", "Thin platform: jump up through it", "Blue block: Minx can drag it", "Spikes: ouch!",
     "Spring: boing!", "Star: gives 3 stars to throw", "Heart: one extra try", "Gem: collect them all",
-    "Slime: jump on it or throw a star", "Prickle: only stars can stop it", "Checkpoint: come back here if you get hurt",
+    "Slime: jump on it or throw a star", "Prickle: only stars can stop it", "Bee: bounce on it or dash through",
+    "Moving platform: side to side", "Moving platform: up and down", "Cracked block: falls when you stand on it", "Checkpoint: come back here if you get hurt",
     "Start: where Trouser begins", "Exit: reach this to win", "Bush", "Grass", "Rock", "Fence", "Arrow sign",
     "Rubber: rub things out (or use the right mouse button)"];
 tool = 0;

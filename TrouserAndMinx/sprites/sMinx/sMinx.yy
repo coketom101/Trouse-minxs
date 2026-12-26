@@ -2,9 +2,9 @@
   "$GMSprite": "",
   "%Name": "sMinx",
   "bboxMode": 2,
-  "bbox_bottom": 71,
+  "bbox_bottom": 167,
   "bbox_left": 0,
-  "bbox_right": 71,
+  "bbox_right": 167,
   "bbox_top": 0,
   "collisionKind": 1,
   "collisionTolerance": 0,
@@ -36,7 +36,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 72,
+  "height": 168,
   "HTile": false,
   "layers": [
     {
@@ -183,8 +183,8 @@
     ],
     "visibleRange": null,
     "volume": 1.0,
-    "xorigin": 6,
-    "yorigin": 6
+    "xorigin": 36,
+    "yorigin": 36
   },
   "swatchColours": null,
   "swfPrecision": 0.5,
@@ -194,7 +194,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 72,
+  "width": 168,
   "name": "sMinx",
   "parent": {
     "name": "Trouser and Minx",

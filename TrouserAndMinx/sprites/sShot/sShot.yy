@@ -2,10 +2,10 @@
   "$GMSprite": "",
   "%Name": "sShot",
   "bboxMode": 2,
-  "bbox_bottom": 25,
-  "bbox_left": 6,
-  "bbox_right": 25,
-  "bbox_top": 6,
+  "bbox_bottom": 51,
+  "bbox_left": 12,
+  "bbox_right": 51,
+  "bbox_top": 12,
   "collisionKind": 1,
   "collisionTolerance": 0,
   "DynamicTexturePage": false,
@@ -22,7 +22,7 @@
   ],
   "gridX": 0,
   "gridY": 0,
-  "height": 32,
+  "height": 64,
   "HTile": false,
   "layers": [
     {
@@ -125,8 +125,8 @@
     ],
     "visibleRange": null,
     "volume": 1.0,
-    "xorigin": 16,
-    "yorigin": 16
+    "xorigin": 32,
+    "yorigin": 32
   },
   "swatchColours": null,
   "swfPrecision": 0.5,
@@ -136,7 +136,7 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 32,
+  "width": 64,
   "name": "sShot",
   "parent": {
     "name": "Trouser and Minx",
