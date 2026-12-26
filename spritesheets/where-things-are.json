@@ -1,0 +1,642 @@
+{
+ "characters.png": [
+  {
+   "sprite": "sTrouserIdle",
+   "frame": 0,
+   "x": 8,
+   "y": 8,
+   "w": 80,
+   "h": 88
+  },
+  {
+   "sprite": "sTrouserIdle",
+   "frame": 1,
+   "x": 96,
+   "y": 8,
+   "w": 80,
+   "h": 88
+  },
+  {
+   "sprite": "sTrouserRun",
+   "frame": 0,
+   "x": 184,
+   "y": 8,
+   "w": 80,
+   "h": 88
+  },
+  {
+   "sprite": "sTrouserRun",
+   "frame": 1,
+   "x": 272,
+   "y": 8,
+   "w": 80,
+   "h": 88
+  },
+  {
+   "sprite": "sTrouserRun",
+   "frame": 2,
+   "x": 360,
+   "y": 8,
+   "w": 80,
+   "h": 88
+  },
+  {
+   "sprite": "sTrouserRun",
+   "frame": 3,
+   "x": 448,
+   "y": 8,
+   "w": 80,
+   "h": 88
+  },
+  {
+   "sprite": "sTrouserRun",
+   "frame": 4,
+   "x": 536,
+   "y": 8,
+   "w": 80,
+   "h": 88
+  },
+  {
+   "sprite": "sTrouserRun",
+   "frame": 5,
+   "x": 624,
+   "y": 8,
+   "w": 80,
+   "h": 88
+  },
+  {
+   "sprite": "sTrouserAir",
+   "frame": 0,
+   "x": 712,
+   "y": 8,
+   "w": 80,
+   "h": 88
+  },
+  {
+   "sprite": "sTrouserAir",
+   "frame": 1,
+   "x": 800,
+   "y": 8,
+   "w": 80,
+   "h": 88
+  },
+  {
+   "sprite": "sTrouserAir",
+   "frame": 2,
+   "x": 888,
+   "y": 8,
+   "w": 80,
+   "h": 88
+  },
+  {
+   "sprite": "sMinx",
+   "frame": 0,
+   "x": 976,
+   "y": 8,
+   "w": 72,
+   "h": 72
+  },
+  {
+   "sprite": "sMinx",
+   "frame": 1,
+   "x": 1056,
+   "y": 8,
+   "w": 72,
+   "h": 72
+  },
+  {
+   "sprite": "sMinx",
+   "frame": 2,
+   "x": 1136,
+   "y": 8,
+   "w": 72,
+   "h": 72
+  },
+  {
+   "sprite": "sSlime",
+   "frame": 0,
+   "x": 1216,
+   "y": 8,
+   "w": 64,
+   "h": 56
+  },
+  {
+   "sprite": "sSlime",
+   "frame": 1,
+   "x": 8,
+   "y": 104,
+   "w": 64,
+   "h": 56
+  },
+  {
+   "sprite": "sPrickle",
+   "frame": 0,
+   "x": 80,
+   "y": 104,
+   "w": 64,
+   "h": 56
+  },
+  {
+   "sprite": "sPrickle",
+   "frame": 1,
+   "x": 152,
+   "y": 104,
+   "w": 64,
+   "h": 56
+  }
+ ],
+ "level-pieces.png": [
+  {
+   "sprite": "sGround",
+   "frame": 0,
+   "x": 8,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 1,
+   "x": 80,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 2,
+   "x": 152,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 3,
+   "x": 224,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 4,
+   "x": 296,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 5,
+   "x": 368,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 6,
+   "x": 440,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 7,
+   "x": 512,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 8,
+   "x": 584,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 9,
+   "x": 656,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 10,
+   "x": 728,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 11,
+   "x": 800,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 12,
+   "x": 872,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 13,
+   "x": 944,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 14,
+   "x": 1016,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sGround",
+   "frame": 15,
+   "x": 1088,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sThin",
+   "frame": 0,
+   "x": 1160,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sThin",
+   "frame": 1,
+   "x": 8,
+   "y": 80,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sThin",
+   "frame": 2,
+   "x": 80,
+   "y": 80,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sThin",
+   "frame": 3,
+   "x": 152,
+   "y": 80,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sBlock",
+   "frame": 0,
+   "x": 224,
+   "y": 80,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sMagic",
+   "frame": 0,
+   "x": 296,
+   "y": 80,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sSpikeUp",
+   "frame": 0,
+   "x": 368,
+   "y": 80,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sSpikeDown",
+   "frame": 0,
+   "x": 440,
+   "y": 80,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sSpikeLeft",
+   "frame": 0,
+   "x": 512,
+   "y": 80,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sSpikeRight",
+   "frame": 0,
+   "x": 584,
+   "y": 80,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sSpring",
+   "frame": 0,
+   "x": 656,
+   "y": 80,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sSpring",
+   "frame": 1,
+   "x": 728,
+   "y": 80,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sFlagLimp",
+   "frame": 0,
+   "x": 800,
+   "y": 80,
+   "w": 72,
+   "h": 96
+  },
+  {
+   "sprite": "sFlagBlue",
+   "frame": 0,
+   "x": 880,
+   "y": 80,
+   "w": 72,
+   "h": 96
+  },
+  {
+   "sprite": "sFlagBlue",
+   "frame": 1,
+   "x": 960,
+   "y": 80,
+   "w": 72,
+   "h": 96
+  },
+  {
+   "sprite": "sFlagExit",
+   "frame": 0,
+   "x": 1040,
+   "y": 80,
+   "w": 72,
+   "h": 96
+  },
+  {
+   "sprite": "sFlagExit",
+   "frame": 1,
+   "x": 1120,
+   "y": 80,
+   "w": 72,
+   "h": 96
+  },
+  {
+   "sprite": "sBush",
+   "frame": 0,
+   "x": 8,
+   "y": 184,
+   "w": 96,
+   "h": 64
+  },
+  {
+   "sprite": "sGrass",
+   "frame": 0,
+   "x": 112,
+   "y": 184,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sRock",
+   "frame": 0,
+   "x": 184,
+   "y": 184,
+   "w": 80,
+   "h": 64
+  },
+  {
+   "sprite": "sFence",
+   "frame": 0,
+   "x": 272,
+   "y": 184,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sArrow",
+   "frame": 0,
+   "x": 344,
+   "y": 184,
+   "w": 80,
+   "h": 80
+  }
+ ],
+ "items-and-buttons.png": [
+  {
+   "sprite": "sStar",
+   "frame": 0,
+   "x": 8,
+   "y": 8,
+   "w": 56,
+   "h": 56
+  },
+  {
+   "sprite": "sShot",
+   "frame": 0,
+   "x": 72,
+   "y": 8,
+   "w": 32,
+   "h": 32
+  },
+  {
+   "sprite": "sHeart",
+   "frame": 0,
+   "x": 112,
+   "y": 8,
+   "w": 56,
+   "h": 56
+  },
+  {
+   "sprite": "sGem",
+   "frame": 0,
+   "x": 176,
+   "y": 8,
+   "w": 56,
+   "h": 56
+  },
+  {
+   "sprite": "sPuff",
+   "frame": 0,
+   "x": 240,
+   "y": 8,
+   "w": 16,
+   "h": 16
+  },
+  {
+   "sprite": "sGlow",
+   "frame": 0,
+   "x": 264,
+   "y": 8,
+   "w": 64,
+   "h": 64
+  },
+  {
+   "sprite": "sRubber",
+   "frame": 0,
+   "x": 336,
+   "y": 8,
+   "w": 48,
+   "h": 48
+  },
+  {
+   "sprite": "sPad",
+   "frame": 0,
+   "x": 392,
+   "y": 8,
+   "w": 148,
+   "h": 148
+  },
+  {
+   "sprite": "sPad",
+   "frame": 1,
+   "x": 548,
+   "y": 8,
+   "w": 148,
+   "h": 148
+  },
+  {
+   "sprite": "sPad",
+   "frame": 2,
+   "x": 704,
+   "y": 8,
+   "w": 148,
+   "h": 148
+  },
+  {
+   "sprite": "sPad",
+   "frame": 3,
+   "x": 860,
+   "y": 8,
+   "w": 148,
+   "h": 148
+  }
+ ],
+ "backgrounds.png": [
+  {
+   "sprite": "sSky",
+   "frame": 0,
+   "x": 8,
+   "y": 8,
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "sprite": "sSky",
+   "frame": 1,
+   "x": 8,
+   "y": 736,
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "sprite": "sSky",
+   "frame": 2,
+   "x": 8,
+   "y": 1464,
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "sprite": "sSky",
+   "frame": 3,
+   "x": 8,
+   "y": 2192,
+   "w": 1280,
+   "h": 720
+  },
+  {
+   "sprite": "sHillsFar",
+   "frame": 0,
+   "x": 8,
+   "y": 2920,
+   "w": 1280,
+   "h": 460
+  },
+  {
+   "sprite": "sHillsFar",
+   "frame": 1,
+   "x": 8,
+   "y": 3388,
+   "w": 1280,
+   "h": 460
+  },
+  {
+   "sprite": "sHillsFar",
+   "frame": 2,
+   "x": 8,
+   "y": 3856,
+   "w": 1280,
+   "h": 460
+  },
+  {
+   "sprite": "sHillsFar",
+   "frame": 3,
+   "x": 8,
+   "y": 4324,
+   "w": 1280,
+   "h": 460
+  },
+  {
+   "sprite": "sHillsNear",
+   "frame": 0,
+   "x": 8,
+   "y": 4792,
+   "w": 1280,
+   "h": 320
+  },
+  {
+   "sprite": "sHillsNear",
+   "frame": 1,
+   "x": 8,
+   "y": 5120,
+   "w": 1280,
+   "h": 320
+  },
+  {
+   "sprite": "sHillsNear",
+   "frame": 2,
+   "x": 8,
+   "y": 5448,
+   "w": 1280,
+   "h": 320
+  },
+  {
+   "sprite": "sHillsNear",
+   "frame": 3,
+   "x": 8,
+   "y": 5776,
+   "w": 1280,
+   "h": 320
+  }
+ ]
+}

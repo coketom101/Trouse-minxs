@@ -1,0 +1,735 @@
+{
+  "$GMProject": "v1",
+  "%Name": "TrouserAndMinx",
+  "AudioGroups": [
+    {
+      "$GMAudioGroup": "v1",
+      "%Name": "audiogroup_default",
+      "exportDir": "",
+      "name": "audiogroup_default",
+      "resourceType": "GMAudioGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ],
+  "configs": {
+    "children": [],
+    "name": "Default"
+  },
+  "defaultScriptType": 1,
+  "Folders": [
+    {
+      "$GMFolder": "",
+      "%Name": "Objects",
+      "folderPath": "folders/Objects.yy",
+      "name": "Objects",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Enemies",
+      "folderPath": "folders/Objects/Enemies.yy",
+      "name": "Enemies",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Heroes",
+      "folderPath": "folders/Objects/Heroes.yy",
+      "name": "Heroes",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Level pieces",
+      "folderPath": "folders/Objects/Level pieces.yy",
+      "name": "Level pieces",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Pickups",
+      "folderPath": "folders/Objects/Pickups.yy",
+      "name": "Pickups",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Screens",
+      "folderPath": "folders/Objects/Screens.yy",
+      "name": "Screens",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Rooms",
+      "folderPath": "folders/Rooms.yy",
+      "name": "Rooms",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Scripts",
+      "folderPath": "folders/Scripts.yy",
+      "name": "Scripts",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Sounds",
+      "folderPath": "folders/Sounds.yy",
+      "name": "Sounds",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Sprites",
+      "folderPath": "folders/Sprites.yy",
+      "name": "Sprites",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Background",
+      "folderPath": "folders/Sprites/Background.yy",
+      "name": "Background",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Enemies",
+      "folderPath": "folders/Sprites/Enemies.yy",
+      "name": "Enemies",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Level pieces",
+      "folderPath": "folders/Sprites/Level pieces.yy",
+      "name": "Level pieces",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Scenery",
+      "folderPath": "folders/Sprites/Scenery.yy",
+      "name": "Scenery",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Screen",
+      "folderPath": "folders/Sprites/Screen.yy",
+      "name": "Screen",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Trouser and Minx",
+      "folderPath": "folders/Sprites/Trouser and Minx.yy",
+      "name": "Trouser and Minx",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "IncludedFiles": [],
+  "isEcma": false,
+  "LibraryEmitters": [],
+  "MetaData": {
+    "IDEVersion": "2024.8.1.171"
+  },
+  "name": "TrouserAndMinx",
+  "resources": [
+    {
+      "id": {
+        "name": "sArrow",
+        "path": "sprites/sArrow/sArrow.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sBlock",
+        "path": "sprites/sBlock/sBlock.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sBush",
+        "path": "sprites/sBush/sBush.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sFence",
+        "path": "sprites/sFence/sFence.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sFlagBlue",
+        "path": "sprites/sFlagBlue/sFlagBlue.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sFlagExit",
+        "path": "sprites/sFlagExit/sFlagExit.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sFlagLimp",
+        "path": "sprites/sFlagLimp/sFlagLimp.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sFont",
+        "path": "sprites/sFont/sFont.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sGem",
+        "path": "sprites/sGem/sGem.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sGlow",
+        "path": "sprites/sGlow/sGlow.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sGrass",
+        "path": "sprites/sGrass/sGrass.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sGround",
+        "path": "sprites/sGround/sGround.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sHeart",
+        "path": "sprites/sHeart/sHeart.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sHillsFar",
+        "path": "sprites/sHillsFar/sHillsFar.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sHillsNear",
+        "path": "sprites/sHillsNear/sHillsNear.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sMagic",
+        "path": "sprites/sMagic/sMagic.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sMinx",
+        "path": "sprites/sMinx/sMinx.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sPad",
+        "path": "sprites/sPad/sPad.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sPrickle",
+        "path": "sprites/sPrickle/sPrickle.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sPuff",
+        "path": "sprites/sPuff/sPuff.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sRock",
+        "path": "sprites/sRock/sRock.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sRubber",
+        "path": "sprites/sRubber/sRubber.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sShot",
+        "path": "sprites/sShot/sShot.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sSky",
+        "path": "sprites/sSky/sSky.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sSlime",
+        "path": "sprites/sSlime/sSlime.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sSpikeDown",
+        "path": "sprites/sSpikeDown/sSpikeDown.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sSpikeLeft",
+        "path": "sprites/sSpikeLeft/sSpikeLeft.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sSpikeRight",
+        "path": "sprites/sSpikeRight/sSpikeRight.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sSpikeUp",
+        "path": "sprites/sSpikeUp/sSpikeUp.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sSpring",
+        "path": "sprites/sSpring/sSpring.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sStar",
+        "path": "sprites/sStar/sStar.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sThin",
+        "path": "sprites/sThin/sThin.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sTrouserAir",
+        "path": "sprites/sTrouserAir/sTrouserAir.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sTrouserIdle",
+        "path": "sprites/sTrouserIdle/sTrouserIdle.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sTrouserRun",
+        "path": "sprites/sTrouserRun/sTrouserRun.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "musTheme",
+        "path": "sounds/musTheme/musTheme.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndClick",
+        "path": "sounds/sndClick/sndClick.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndErase",
+        "path": "sounds/sndErase/sndErase.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndFlag",
+        "path": "sounds/sndFlag/sndFlag.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndHeart",
+        "path": "sounds/sndHeart/sndHeart.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndHurt",
+        "path": "sounds/sndHurt/sndHurt.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndJump",
+        "path": "sounds/sndJump/sndJump.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndMagic",
+        "path": "sounds/sndMagic/sndMagic.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndPickup",
+        "path": "sounds/sndPickup/sndPickup.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndPlace",
+        "path": "sounds/sndPlace/sndPlace.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndSpring",
+        "path": "sounds/sndSpring/sndSpring.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndStomp",
+        "path": "sounds/sndStomp/sndStomp.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndThrow",
+        "path": "sounds/sndThrow/sndThrow.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "sndWin",
+        "path": "sounds/sndWin/sndWin.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_config",
+        "path": "scripts/scr_config/scr_config.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_story_levels",
+        "path": "scripts/scr_story_levels/scr_story_levels.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_input",
+        "path": "scripts/scr_input/scr_input.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_level",
+        "path": "scripts/scr_level/scr_level.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_move",
+        "path": "scripts/scr_move/scr_move.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_ui",
+        "path": "scripts/scr_ui/scr_ui.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_font",
+        "path": "scripts/scr_font/scr_font.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oControl",
+        "path": "objects/oControl/oControl.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oTitle",
+        "path": "objects/oTitle/oTitle.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oLevels",
+        "path": "objects/oLevels/oLevels.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oEditor",
+        "path": "objects/oEditor/oEditor.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oGame",
+        "path": "objects/oGame/oGame.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oTrouser",
+        "path": "objects/oTrouser/oTrouser.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oMinx",
+        "path": "objects/oMinx/oMinx.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oShot",
+        "path": "objects/oShot/oShot.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oSolid",
+        "path": "objects/oSolid/oSolid.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oGround",
+        "path": "objects/oGround/oGround.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oBlock",
+        "path": "objects/oBlock/oBlock.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oMagic",
+        "path": "objects/oMagic/oMagic.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oThin",
+        "path": "objects/oThin/oThin.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oSpike",
+        "path": "objects/oSpike/oSpike.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oSpring",
+        "path": "objects/oSpring/oSpring.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oCheckpoint",
+        "path": "objects/oCheckpoint/oCheckpoint.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oExit",
+        "path": "objects/oExit/oExit.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oScenery",
+        "path": "objects/oScenery/oScenery.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oPickup",
+        "path": "objects/oPickup/oPickup.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oStar",
+        "path": "objects/oStar/oStar.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oHeart",
+        "path": "objects/oHeart/oHeart.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oGem",
+        "path": "objects/oGem/oGem.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oEnemy",
+        "path": "objects/oEnemy/oEnemy.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oSlime",
+        "path": "objects/oSlime/oSlime.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oPrickle",
+        "path": "objects/oPrickle/oPrickle.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "oPuff",
+        "path": "objects/oPuff/oPuff.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rmBoot",
+        "path": "rooms/rmBoot/rmBoot.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rmTitle",
+        "path": "rooms/rmTitle/rmTitle.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rmLevels",
+        "path": "rooms/rmLevels/rmLevels.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rmEditor",
+        "path": "rooms/rmEditor/rmEditor.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rmPlay",
+        "path": "rooms/rmPlay/rmPlay.yy"
+      }
+    }
+  ],
+  "resourceType": "GMProject",
+  "resourceVersion": "2.0",
+  "RoomOrderNodes": [
+    {
+      "roomId": {
+        "name": "rmBoot",
+        "path": "rooms/rmBoot/rmBoot.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rmTitle",
+        "path": "rooms/rmTitle/rmTitle.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rmLevels",
+        "path": "rooms/rmLevels/rmLevels.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rmEditor",
+        "path": "rooms/rmEditor/rmEditor.yy"
+      }
+    },
+    {
+      "roomId": {
+        "name": "rmPlay",
+        "path": "rooms/rmPlay/rmPlay.yy"
+      }
+    }
+  ],
+  "templateType": "game",
+  "TextureGroups": [
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Default",
+      "autocrop": true,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "Default",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
+    }
+  ]
+}
